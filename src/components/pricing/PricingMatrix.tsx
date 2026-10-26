@@ -10,6 +10,8 @@ import {
   WebsitePricingCardData,
   FixedScopePricingData,
   GeoSeoPricingData,
+  HostingDomainChoice,
+  HOSTING_DOMAIN_CONFIG,
 } from "@/lib/pricing-config";
 
 export type Currency = "inr" | "usd";
@@ -23,6 +25,10 @@ export default function PricingMatrix() {
   // Web plan toggles: "subscription" | "onetime"
   const [customCodedMode, setCustomCodedMode] = useState<"subscription" | "onetime">("subscription");
   const [wordpressMode, setWordpressMode] = useState<"subscription" | "onetime">("subscription");
+
+  // Hosting & Domain preferences: "client-provided" | "grow-invicta"
+  const [customCodedHosting, setCustomCodedHosting] = useState<HostingDomainChoice>("client-provided");
+  const [wordpressHosting, setWordpressHosting] = useState<HostingDomainChoice>("client-provided");
 
   // SEO / GEO plan toggle: "onetime" | "monthly"
   const [seoMode, setSeoMode] = useState<"onetime" | "monthly">("onetime");
@@ -59,13 +65,16 @@ export default function PricingMatrix() {
     return `$${amount.toLocaleString("en-US")}`;
   };
 
-  // Calculate Custom Coded Display Price
-  const customCodedBaseInr = customCodedMode === "subscription" ? 12000 : 15000;
-  const customCodedBaseUsd = customCodedMode === "subscription" ? 399 : 499;
+  // Calculate Custom Coded Display Price from PRICING_CONFIG
+  const customCodedPlan = PRICING_CONFIG.websites.customCoded[customCodedMode];
+  const customCodedBaseInr = customCodedPlan.numericInr ?? (customCodedMode === "subscription" ? 30000 : 36000);
+  const customCodedBaseUsd = customCodedPlan.numericUsd ?? (customCodedMode === "subscription" ? 899 : 1099);
   const animUpgradeInr = isAnimationUpgrade ? 10000 : 0;
   const animUpgradeUsd = isAnimationUpgrade ? 299 : 0;
-  const customCodedPriceInr = formatPrice(customCodedBaseInr + animUpgradeInr, "inr");
-  const customCodedPriceUsd = formatPrice(customCodedBaseUsd + animUpgradeUsd, "usd");
+  const customCodedBuildTotalInr = customCodedBaseInr + animUpgradeInr;
+  const customCodedBuildTotalUsd = customCodedBaseUsd + animUpgradeUsd;
+  const customCodedPriceInr = formatPrice(customCodedBuildTotalInr, "inr");
+  const customCodedPriceUsd = formatPrice(customCodedBuildTotalUsd, "usd");
 
   const customCodedSubDetail = customCodedMode === "subscription"
     ? currency === "inr"
@@ -251,6 +260,134 @@ export default function PricingMatrix() {
                     </button>
                   </div>
 
+                  {/* Hosting & Domain Preference Selector */}
+                  <div className="mb-6 space-y-2.5">
+                    <div className="flex items-center justify-between">
+                      <span className="text-[10px] font-mono uppercase tracking-wider text-[var(--text-muted)] font-semibold">
+                        HOSTING &amp; DOMAIN PREFERENCE
+                      </span>
+                      <span className="text-[9px] font-mono uppercase text-[#7C3AED] bg-[#7C3AED]/10 border border-[#7C3AED]/30 px-1.5 py-0.5 rounded-[2px]">
+                        Select Option
+                      </span>
+                    </div>
+
+                    <div className="grid grid-cols-1 gap-2.5">
+                      {/* Option B: Client Provided */}
+                      <button
+                        type="button"
+                        onClick={() => setCustomCodedHosting("client-provided")}
+                        className={`w-full p-3 text-left transition-all rounded-[2px] border flex items-start gap-3 ${
+                          customCodedHosting === "client-provided"
+                            ? "bg-[#00D084]/10 border-[#00D084] shadow-[0_0_12px_rgba(0,208,132,0.15)]"
+                            : "neo-card-inset border-[var(--border-subtle)] hover:border-[var(--border-hover)]"
+                        }`}
+                        aria-pressed={customCodedHosting === "client-provided"}
+                      >
+                        <div
+                          className={`w-4 h-4 rounded-full border shrink-0 mt-0.5 flex items-center justify-center transition-colors ${
+                            customCodedHosting === "client-provided"
+                              ? "bg-[#00D084] border-[#00D084]"
+                              : "border-[var(--border)] bg-[var(--border-subtle)]"
+                          }`}
+                        >
+                          {customCodedHosting === "client-provided" && (
+                            <span className="w-1.5 h-1.5 rounded-full bg-black" />
+                          )}
+                        </div>
+                        <div className="min-w-0 flex-1">
+                          <div className="flex items-center justify-between gap-2 flex-wrap">
+                            <span className="text-xs font-bold text-[var(--text-primary)]">
+                              Option B — I Have My Own Hosting &amp; Domain
+                            </span>
+                            <span className="text-[10px] font-mono font-semibold text-[#00D084] px-1.5 py-0.5 bg-[#00D084]/10 border border-[#00D084]/30 rounded-[2px]">
+                              ₹0 / Client-Hosted
+                            </span>
+                          </div>
+                          <p className="text-[11px] text-[var(--text-secondary)] mt-1 leading-snug">
+                            You provide domain &amp; hosting. Grow Invicta builds and configures on your hosting, subject to technical compatibility &amp; access.
+                          </p>
+                        </div>
+                      </button>
+
+                      {/* Option A: Managed by Grow Invicta */}
+                      <button
+                        type="button"
+                        onClick={() => setCustomCodedHosting("grow-invicta")}
+                        className={`w-full p-3 text-left transition-all rounded-[2px] border flex items-start gap-3 ${
+                          customCodedHosting === "grow-invicta"
+                            ? "bg-[#7C3AED]/15 border-[#7C3AED] shadow-[0_0_12px_rgba(124,58,237,0.2)]"
+                            : "neo-card-inset border-[var(--border-subtle)] hover:border-[var(--border-hover)]"
+                        }`}
+                        aria-pressed={customCodedHosting === "grow-invicta"}
+                      >
+                        <div
+                          className={`w-4 h-4 rounded-full border shrink-0 mt-0.5 flex items-center justify-center transition-colors ${
+                            customCodedHosting === "grow-invicta"
+                              ? "bg-[#7C3AED] border-[#7C3AED]"
+                              : "border-[var(--border)] bg-[var(--border-subtle)]"
+                          }`}
+                        >
+                          {customCodedHosting === "grow-invicta" && (
+                            <span className="w-1.5 h-1.5 rounded-full bg-white" />
+                          )}
+                        </div>
+                        <div className="min-w-0 flex-1">
+                          <div className="flex items-center justify-between gap-2 flex-wrap">
+                            <span className="text-xs font-bold text-[var(--text-primary)]">
+                              Option A — Hosting &amp; Domain by Grow Invicta
+                            </span>
+                            <span className="text-[10px] font-mono font-semibold text-amber-400 px-1.5 py-0.5 bg-amber-400/10 border border-amber-400/30 rounded-[2px]">
+                              Config Required
+                            </span>
+                          </div>
+                          <p className="text-[11px] text-[var(--text-secondary)] mt-1 leading-snug">
+                            Grow Invicta manages website hosting and domain arrangements. Applicable hosting/domain charges apply separately (Pending configuration — Quoted at actuals).
+                          </p>
+                        </div>
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* Dynamic Price Breakdown Summary */}
+                  <div className="mb-6 p-3.5 neo-card-inset rounded-[2px] border border-[var(--border)] text-xs font-mono space-y-2">
+                    <span className="text-[10px] font-mono uppercase tracking-wider text-[var(--text-muted)] block">
+                      PRICE BREAKDOWN:
+                    </span>
+                    <div className="flex justify-between items-center text-[var(--text-secondary)]">
+                      <span>Website ({customCodedMode === "subscription" ? "Subscription" : "One-Time"}):</span>
+                      <span className="font-semibold text-[var(--text-primary)]">
+                        {currency === "inr" ? formatPrice(customCodedBaseInr, "inr") : formatPrice(customCodedBaseUsd, "usd")}
+                      </span>
+                    </div>
+                    {isAnimationUpgrade && (
+                      <div className="flex justify-between items-center text-[#7C3AED]">
+                        <span>Animation Upgrade:</span>
+                        <span className="font-semibold">{currency === "inr" ? "+₹10,000" : "+$299"}</span>
+                      </div>
+                    )}
+                    <div className="flex justify-between items-center text-[var(--text-secondary)]">
+                      <span>Hosting &amp; Domain:</span>
+                      {customCodedHosting === "client-provided" ? (
+                        <span className="text-[#00D084] font-semibold">₹0 (Client Provided)</span>
+                      ) : (
+                        <span className="text-amber-400 font-semibold text-[11px]">To be configured (At actuals)</span>
+                      )}
+                    </div>
+                    <div className="pt-2 mt-2 border-t border-[var(--border-subtle)] flex justify-between items-baseline">
+                      <span className="font-bold text-[var(--text-primary)]">Total:</span>
+                      <div className="text-right">
+                        <span className="text-base font-bold text-[var(--text-primary)]">
+                          {currency === "inr" ? customCodedPriceInr : customCodedPriceUsd}
+                        </span>
+                        {customCodedHosting === "grow-invicta" && (
+                          <span className="block text-[10px] text-amber-400 font-mono">
+                            + Hosting &amp; Domain (To be configured)
+                          </span>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+
                   {/* Inclusions */}
                   <div className="space-y-3 mb-6">
                     <span className="text-[10px] font-mono uppercase text-[var(--text-muted)] tracking-wider block mb-2">
@@ -282,7 +419,7 @@ export default function PricingMatrix() {
                 {/* CTA */}
                 <div className="pt-5 border-t border-[var(--border)]">
                   <AnimatedButton
-                    href={`/contact?action=quote&service=custom-coded&plan=${customCodedMode}&animation=${isAnimationUpgrade}`}
+                    href={`/contact?action=quote&service=custom-coded&plan=${customCodedMode}&animation=${isAnimationUpgrade}&hosting=${customCodedHosting}`}
                     variant="primary"
                     size="md"
                     className="w-full font-mono text-xs shadow-md"
@@ -372,6 +509,128 @@ export default function PricingMatrix() {
                     )}
                   </div>
 
+                  {/* Hosting & Domain Preference Selector */}
+                  <div className="mb-6 space-y-2.5">
+                    <div className="flex items-center justify-between">
+                      <span className="text-[10px] font-mono uppercase tracking-wider text-[var(--text-muted)] font-semibold">
+                        HOSTING &amp; DOMAIN PREFERENCE
+                      </span>
+                      <span className="text-[9px] font-mono uppercase text-[#7C3AED] bg-[#7C3AED]/10 border border-[#7C3AED]/30 px-1.5 py-0.5 rounded-[2px]">
+                        Select Option
+                      </span>
+                    </div>
+
+                    <div className="grid grid-cols-1 gap-2.5">
+                      {/* Option B: Client Provided */}
+                      <button
+                        type="button"
+                        onClick={() => setWordpressHosting("client-provided")}
+                        className={`w-full p-3 text-left transition-all rounded-[2px] border flex items-start gap-3 ${
+                          wordpressHosting === "client-provided"
+                            ? "bg-[#00D084]/10 border-[#00D084] shadow-[0_0_12px_rgba(0,208,132,0.15)]"
+                            : "neo-card-inset border-[var(--border-subtle)] hover:border-[var(--border-hover)]"
+                        }`}
+                        aria-pressed={wordpressHosting === "client-provided"}
+                      >
+                        <div
+                          className={`w-4 h-4 rounded-full border shrink-0 mt-0.5 flex items-center justify-center transition-colors ${
+                            wordpressHosting === "client-provided"
+                              ? "bg-[#00D084] border-[#00D084]"
+                              : "border-[var(--border)] bg-[var(--border-subtle)]"
+                          }`}
+                        >
+                          {wordpressHosting === "client-provided" && (
+                            <span className="w-1.5 h-1.5 rounded-full bg-black" />
+                          )}
+                        </div>
+                        <div className="min-w-0 flex-1">
+                          <div className="flex items-center justify-between gap-2 flex-wrap">
+                            <span className="text-xs font-bold text-[var(--text-primary)]">
+                              Option B — I Have My Own Hosting &amp; Domain
+                            </span>
+                            <span className="text-[10px] font-mono font-semibold text-[#00D084] px-1.5 py-0.5 bg-[#00D084]/10 border border-[#00D084]/30 rounded-[2px]">
+                              ₹0 / Client-Hosted
+                            </span>
+                          </div>
+                          <p className="text-[11px] text-[var(--text-secondary)] mt-1 leading-snug">
+                            You provide domain &amp; hosting. Grow Invicta builds and configures on your hosting, subject to technical compatibility &amp; access.
+                          </p>
+                        </div>
+                      </button>
+
+                      {/* Option A: Managed by Grow Invicta */}
+                      <button
+                        type="button"
+                        onClick={() => setWordpressHosting("grow-invicta")}
+                        className={`w-full p-3 text-left transition-all rounded-[2px] border flex items-start gap-3 ${
+                          wordpressHosting === "grow-invicta"
+                            ? "bg-[#7C3AED]/15 border-[#7C3AED] shadow-[0_0_12px_rgba(124,58,237,0.2)]"
+                            : "neo-card-inset border-[var(--border-subtle)] hover:border-[var(--border-hover)]"
+                        }`}
+                        aria-pressed={wordpressHosting === "grow-invicta"}
+                      >
+                        <div
+                          className={`w-4 h-4 rounded-full border shrink-0 mt-0.5 flex items-center justify-center transition-colors ${
+                            wordpressHosting === "grow-invicta"
+                              ? "bg-[#7C3AED] border-[#7C3AED]"
+                              : "border-[var(--border)] bg-[var(--border-subtle)]"
+                          }`}
+                        >
+                          {wordpressHosting === "grow-invicta" && (
+                            <span className="w-1.5 h-1.5 rounded-full bg-white" />
+                          )}
+                        </div>
+                        <div className="min-w-0 flex-1">
+                          <div className="flex items-center justify-between gap-2 flex-wrap">
+                            <span className="text-xs font-bold text-[var(--text-primary)]">
+                              Option A — Hosting &amp; Domain by Grow Invicta
+                            </span>
+                            <span className="text-[10px] font-mono font-semibold text-amber-400 px-1.5 py-0.5 bg-amber-400/10 border border-amber-400/30 rounded-[2px]">
+                              Config Required
+                            </span>
+                          </div>
+                          <p className="text-[11px] text-[var(--text-secondary)] mt-1 leading-snug">
+                            Grow Invicta manages website hosting and domain arrangements. Applicable hosting/domain charges apply separately (Pending configuration — Quoted at actuals).
+                          </p>
+                        </div>
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* Dynamic Price Breakdown Summary */}
+                  <div className="mb-6 p-3.5 neo-card-inset rounded-[2px] border border-[var(--border)] text-xs font-mono space-y-2">
+                    <span className="text-[10px] font-mono uppercase tracking-wider text-[var(--text-muted)] block">
+                      PRICE BREAKDOWN:
+                    </span>
+                    <div className="flex justify-between items-center text-[var(--text-secondary)]">
+                      <span>Website ({wordpressMode === "subscription" ? "Subscription" : "One-Time"}):</span>
+                      <span className="font-semibold text-[var(--text-primary)]">
+                        {currency === "inr" ? currentPlan.priceInr : currentPlan.priceUsd}
+                      </span>
+                    </div>
+                    <div className="flex justify-between items-center text-[var(--text-secondary)]">
+                      <span>Hosting &amp; Domain:</span>
+                      {wordpressHosting === "client-provided" ? (
+                        <span className="text-[#00D084] font-semibold">₹0 (Client Provided)</span>
+                      ) : (
+                        <span className="text-amber-400 font-semibold text-[11px]">To be configured (At actuals)</span>
+                      )}
+                    </div>
+                    <div className="pt-2 mt-2 border-t border-[var(--border-subtle)] flex justify-between items-baseline">
+                      <span className="font-bold text-[var(--text-primary)]">Total:</span>
+                      <div className="text-right">
+                        <span className="text-base font-bold text-[var(--text-primary)]">
+                          {currency === "inr" ? currentPlan.priceInr : currentPlan.priceUsd}
+                        </span>
+                        {wordpressHosting === "grow-invicta" && (
+                          <span className="block text-[10px] text-amber-400 font-mono">
+                            + Hosting &amp; Domain (To be configured)
+                          </span>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+
                   {/* Inclusions */}
                   <div className="space-y-3 mb-6">
                     <span className="text-[10px] font-mono uppercase text-[var(--text-muted)] tracking-wider block mb-2">
@@ -395,7 +654,7 @@ export default function PricingMatrix() {
                 {/* CTA */}
                 <div className="pt-5 border-t border-[var(--border)]">
                   <AnimatedButton
-                    href={`/contact?action=quote&service=wordpress&plan=${wordpressMode}`}
+                    href={`/contact?action=quote&service=wordpress&plan=${wordpressMode}&hosting=${wordpressHosting}`}
                     variant="secondary"
                     size="md"
                     className="w-full font-mono text-xs shadow-md"

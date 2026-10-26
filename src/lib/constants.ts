@@ -75,7 +75,7 @@ export const SOLUTIONS: Solution[] = [
     features: [
       { title: "Intuitive Visual Editing", desc: "Empower your marketing and sales team to edit content live on the front-end without touching a single line of code." },
       { title: "Performance-Hardened Core", desc: "Stripped of unneeded plugin overhead to guarantee rapid page loads, clean asset delivery, and rock-solid uptime." },
-      { title: "Independent Hosting Control", desc: "Hosted directly on your own provider account (Hostinger, Cloudways, WP Engine). Hosting is separate and direct." }
+      { title: "Flexible Hosting Control", desc: "Choose Grow Invicta-managed hosting or deploy directly on your own provider account (Hostinger, Cloudways, WP Engine). Hosting is configured cleanly with zero lock-in." }
     ],
     ownershipPledge: "Complete Super Administrator transfer with unrestricted database, file system, and website access.",
     pricingTeaser: "3–7 Day Staging • Full Handover on Day 10",
@@ -507,8 +507,8 @@ export const PRICING_FAQS = [
     a: "Clients in India are billed in Indian Rupees (₹ INR) via domestic bank transfer or UPI with full GST invoicing. International clients are billed in US Dollars ($ USD) via Stripe, direct wire, or international cards with zero hidden conversion fees."
   },
   {
-    q: "How is hosting handled with the website packages?",
-    a: "Hosting is excluded from the website package pricing. We deploy directly to your own provider account (e.g. Vercel, AWS, Hostinger, Cloudways) so you maintain direct ownership of your server infrastructure."
+    q: "How are hosting and domain handled with the website packages?",
+    a: "We offer two flexible options: Option A — Hosting & Domain by Grow Invicta, where our team manages domain registration, DNS records, and server hosting setup with itemized costs quoted at actuals without agency markup; or Option B — I Have My Own Hosting & Domain, where we configure and launch directly on your existing provider accounts with ₹0 extra agency charges."
   },
   {
     q: "What is included in the website subscription renewal?",
@@ -558,12 +558,13 @@ export const CLIENT_WEBSITES: ClientWebsiteProject[] = [
     category: "Super-Specialty Eye Care",
     image: "/client-websites/www.brillanzeye.co.in.webp",
   },
-  {
-    title: "Dr. Vamsi Clinic",
-    url: "https://www.drvamsiclinic.com",
-    category: "Clinical Consultation & Care",
-    image: "/client-websites/www.drvamsiclinic.com.webp",
-  },
+  // Temporarily removed from active portfolio display per request:
+  // {
+  //   title: "Dr. Vamsi Clinic",
+  //   url: "https://www.drvamsiclinic.com",
+  //   category: "Clinical Consultation & Care",
+  //   image: "/client-websites/www.drvamsiclinic.com.webp",
+  // },
   {
     title: "Svastha Clinic",
     url: "https://www.clinic.svasthahospital.com",

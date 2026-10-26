@@ -1,9 +1,17 @@
 import React from "react";
 import { ArrowUpRight, CheckCircle2, Star } from "lucide-react";
-import { TESTIMONIALS } from "@/lib/constants";
+import type { ClientTestimonial } from '@/lib/constants';
 import BorderGlow from "@/components/ui/BorderGlow";
 
-export default function TestimonialsTrust() {
+export interface TestimonialsTrustProps {
+  testimonials?: ClientTestimonial[];
+}
+
+export default function TestimonialsTrust({ testimonials }: TestimonialsTrustProps) {
+  if (!testimonials || testimonials.length === 0) {
+    return null;
+  }
+  const list = testimonials;
   return (
     <section className="spatial-section py-20 sm:py-24 lg:py-28 bg-[var(--page-bg)] border-t border-[var(--border)]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -22,7 +30,7 @@ export default function TestimonialsTrust() {
 
         {/* Testimonial Cards Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 gsap-stagger-container">
-          {TESTIMONIALS.map((t, idx) => (
+          {list.map((t, idx) => (
             <BorderGlow
               key={idx}
               className="p-7 sm:p-8 flex flex-col justify-between gsap-stagger-item rounded-xl transition-all duration-300 hover:bg-[var(--card-bg-hover)]"

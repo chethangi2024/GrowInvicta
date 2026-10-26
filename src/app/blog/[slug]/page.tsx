@@ -1,8 +1,10 @@
-import React from "react";
-import { notFound } from "next/navigation";
-import type { Metadata } from "next";
-import { getPublishedArticles, getArticleBySlug } from "@/lib/constants";
-import BlogArticleView from "@/components/blog/BlogArticleView";
+import React from 'react';
+import { notFound } from 'next/navigation';
+import type { Metadata } from 'next';
+import { getCmsBlogBySlug, getCmsPublishedBlogs } from '@/lib/cms/blogs';
+import BlogArticleView from '@/components/blog/BlogArticleView';
+
+export const revalidate = 60;
 
 interface PageProps {
   params: {
@@ -10,34 +12,35 @@ interface PageProps {
   };
 }
 
-export function generateStaticParams() {
-  return getPublishedArticles().map((a) => ({
+export async function generateStaticParams() {
+  const articles = await getCmsPublishedBlogs();
+  return articles.map((a) => ({
     slug: a.slug,
   }));
 }
 
-export function generateMetadata({ params }: PageProps): Metadata {
-  const article = getArticleBySlug(params.slug);
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const article = await getCmsBlogBySlug(params.slug);
   if (!article) {
-    return { title: "Article Not Found | Grow Invicta" };
+    return { title: 'Article Not Found | Grow Invicta' };
   }
 
   const canonicalUrl =
-    article.canonicalUrl || `https://growinvicta.com/${article.slug}/`;
+    article.canonicalUrl || ('https://growinvicta.com/' + article.slug + '/');
 
   const ogImages = article.featuredImage
     ? [
         {
-          url: article.featuredImage.startsWith("http")
+          url: article.featuredImage.startsWith('http')
             ? article.featuredImage
-            : `https://growinvicta.com${article.featuredImage}`,
+            : ('https://growinvicta.com' + article.featuredImage),
           alt: article.featuredImageAlt || article.title,
         },
       ]
     : [];
 
   return {
-    title: `${article.seoTitle || article.title} | Grow Invicta`,
+    title: (article.seoTitle || article.title) + ' | Grow Invicta',
     description: article.metaDescription || article.excerpt,
     alternates: {
       canonical: canonicalUrl,
@@ -50,13 +53,13 @@ export function generateMetadata({ params }: PageProps): Metadata {
       title: article.seoTitle || article.title,
       description: article.metaDescription || article.excerpt,
       url: canonicalUrl,
-      siteName: "Grow Invicta",
-      type: "article",
+      siteName: 'Grow Invicta',
+      type: 'article',
       publishedTime: article.publishedAt || article.date,
       ...(ogImages.length > 0 ? { images: ogImages } : {}),
     },
     twitter: {
-      card: "summary_large_image",
+      card: 'summary_large_image',
       title: article.seoTitle || article.title,
       description: article.metaDescription || article.excerpt,
       ...(ogImages.length > 0 ? { images: [ogImages[0].url] } : {}),
@@ -64,8 +67,8 @@ export function generateMetadata({ params }: PageProps): Metadata {
   };
 }
 
-export default function BlogSlugPage({ params }: PageProps) {
-  const article = getArticleBySlug(params.slug);
+export default async function BlogSlugPage({ params }: PageProps) {
+  const article = await getCmsBlogBySlug(params.slug);
 
   if (!article) {
     notFound();

@@ -7,12 +7,74 @@ export interface WebPlanOption {
   type: "subscription" | "onetime";
   priceInr: string;
   priceUsd: string;
+  numericInr?: number;
+  numericUsd?: number;
   periodLabelInr: string;
   periodLabelUsd: string;
   subDetailInr?: string;
   subDetailUsd?: string;
   inclusions: string[];
 }
+
+export type HostingDomainChoice = "grow-invicta" | "client-provided";
+
+export interface HostingDomainOptionData {
+  id: HostingDomainChoice;
+  name: string;
+  shortLabel: string;
+  badge: string;
+  tagline: string;
+  description: string;
+  priceNoteInr: string;
+  priceNoteUsd: string;
+  additionalCostInr: number | null; // null = pending configuration / quote at actuals
+  additionalCostUsd: number | null;
+  isConfigured: boolean; // false = clearly marked for configuration
+  highlights: string[];
+}
+
+export const HOSTING_DOMAIN_CONFIG: Record<HostingDomainChoice, HostingDomainOptionData> = {
+  "grow-invicta": {
+    id: "grow-invicta",
+    name: "Option A — Hosting & Domain by Grow Invicta",
+    shortLabel: "Hosting & Domain by Grow Invicta",
+    badge: "MANAGED & CONFIGURED",
+    tagline: "Grow Invicta manages the website hosting and domain arrangements",
+    description:
+      "Grow Invicta manages the website hosting and domain arrangements end-to-end. Domain registration, DNS mapping, and server hosting are provisioned for you. Applicable hosting and domain charges apply separately and will be clearly itemized and confirmed prior to onboarding/payment.",
+    priceNoteInr: "Additional charges apply (Pending configuration — Quoted at actuals)",
+    priceNoteUsd: "Additional charges apply (Pending configuration — Quoted at actuals)",
+    additionalCostInr: null,
+    additionalCostUsd: null,
+    isConfigured: false,
+    highlights: [
+      "Grow Invicta manages website hosting and domain arrangements",
+      "Domain DNS mapping, SSL certificate & server provisioning handled for you",
+      "Applicable hosting and domain charges clearly itemized before submission/payment",
+      "Zero hidden agency markup on direct infrastructure",
+    ],
+  },
+  "client-provided": {
+    id: "client-provided",
+    name: "Option B — I Have My Own Hosting & Domain",
+    shortLabel: "I Have My Own Hosting & Domain",
+    badge: "CLIENT HOSTED ($0 EXTRA)",
+    tagline: "Customer provides their own hosting and domain",
+    description:
+      "The customer provides their own hosting and domain. You must already have, or arrange, a suitable domain and hosting plan. Grow Invicta will build and configure the website on your hosting, subject to technical compatibility and access being provided.",
+    priceNoteInr: "₹0 (No Grow Invicta hosting charges)",
+    priceNoteUsd: "$0 (No Grow Invicta hosting charges)",
+    additionalCostInr: 0,
+    additionalCostUsd: 0,
+    isConfigured: true,
+    highlights: [
+      "Customer provides their own registered domain and hosting plan",
+      "Built and configured on your hosting (Vercel, AWS, Hostinger, Cloudways, etc.)",
+      "Subject to technical compatibility and server/DNS access being provided",
+      "No Grow Invicta hosting/domain charges added",
+    ],
+  },
+};
 
 export interface WebsitePricingCardData {
   id: string;
@@ -92,15 +154,17 @@ export const PRICING_CONFIG = {
       summary: "Bespoke Next.js & TypeScript architecture engineered for sub-second speeds, modern UI interactions, and compounding SEO authority.",
       subscription: {
         type: "subscription",
-        priceInr: "₹12,000",
-        priceUsd: "$399",
+        priceInr: "₹30,000",
+        priceUsd: "$899",
+        numericInr: 30000,
+        numericUsd: 899,
         periodLabelInr: "First Year (₹8,000/yr renewal)",
         periodLabelUsd: "First Year ($249/yr renewal)",
-        subDetailInr: "First year: ₹12,000 • Yearly renewal: ₹8,000",
-        subDetailUsd: "First year: $399 • Yearly renewal: $249/year",
+        subDetailInr: "First year: ₹30,000 • Yearly renewal: ₹8,000",
+        subDetailUsd: "First year: $899 • Yearly renewal: $249/year",
         inclusions: [
           "We handle everything (Design, build, deployment & continuous care)",
-          "Except hosting (Hosting is separate / set up on your own account)",
+          "Flexible hosting: Choose Grow Invicta managed or deploy on your own hosting account",
           "Everything will be shared with you (Full codebase & environment access)",
           "Daily automated web backup & uptime monitoring",
           "Up to 8 high-performance pages included",
@@ -112,14 +176,16 @@ export const PRICING_CONFIG = {
       },
       onetime: {
         type: "onetime",
-        priceInr: "₹15,000",
-        priceUsd: "$499",
+        priceInr: "₹36,000",
+        priceUsd: "$1,099",
+        numericInr: 36000,
+        numericUsd: 1099,
         periodLabelInr: "One-Time Milestone",
         periodLabelUsd: "One-Time Milestone",
         subDetailInr: "One time full build • Full asset handover",
         subDetailUsd: "One time full build • Full asset handover",
         inclusions: [
-          "One time build: $499 / ₹15,000 (100% full source code ownership)",
+          "One time build: ₹36,000 / $1,099 (100% full source code ownership)",
           "You handle everything after launch (Maintenance & updates)",
           "All delivered with comprehensive written documentation & manuals",
           "Up to 8 high-performance custom pages included",
@@ -149,15 +215,17 @@ export const PRICING_CONFIG = {
       summary: "Tailor-made for businesses and marketing teams needing complete visual editing control with Elementor Pro.",
       subscription: {
         type: "subscription",
-        priceInr: "₹18,000",
-        priceUsd: "$499",
+        priceInr: "₹24,000",
+        priceUsd: "$699",
+        numericInr: 24000,
+        numericUsd: 699,
         periodLabelInr: "First Year (₹8,000/yr renewal)",
         periodLabelUsd: "First Year ($249/yr renewal)",
-        subDetailInr: "First year: ₹18,000 • Yearly renewal: ₹8,000",
-        subDetailUsd: "First year: $499 • Yearly renewal: $249/year",
+        subDetailInr: "First year: ₹24,000 • Yearly renewal: ₹8,000",
+        subDetailUsd: "First year: $699 • Yearly renewal: $249/year",
         inclusions: [
           "We handle everything (Theme setup, design, security & updates)",
-          "Except hosting (Hosting is separate / set up on your own account)",
+          "Flexible hosting: Choose Grow Invicta managed or deploy on your own hosting account",
           "Everything will be shared with you, including web backup",
           "Up to 8 custom visual pages included",
           "7–10 Days delivery turnaround",
@@ -168,14 +236,16 @@ export const PRICING_CONFIG = {
       },
       onetime: {
         type: "onetime",
-        priceInr: "₹22,000",
-        priceUsd: "$699",
+        priceInr: "₹30,000",
+        priceUsd: "$899",
+        numericInr: 30000,
+        numericUsd: 899,
         periodLabelInr: "One-Time Milestone",
         periodLabelUsd: "One-Time Milestone",
         subDetailInr: "One time full build • 100% super admin handover",
         subDetailUsd: "One time full build • 100% super admin handover",
         inclusions: [
-          "One time build: $699 / ₹22,000 (Complete site & database handover)",
+          "One time build: ₹30,000 / $899 (Complete site & database handover)",
           "You handle everything after launch (Maintenance & updates)",
           "All delivered with step-by-step written documentation & manuals",
           "Up to 8 custom visual pages included",

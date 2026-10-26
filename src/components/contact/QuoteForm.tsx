@@ -10,6 +10,7 @@ export interface QuoteFormProps {
   initialService?: string;
   initialPlan?: string;
   initialAnimation?: boolean;
+  initialHosting?: string;
 }
 
 const SERVICE_OPTIONS = [
@@ -32,18 +33,20 @@ const TIMELINE_OPTIONS = [
 ];
 
 const BUDGET_OPTIONS_INR = [
-  "₹12,000 – ₹25,000 (Website Subscription / Sprint)",
-  "₹25,000 – ₹50,000 (E-Commerce / Advanced Web)",
-  "₹50,000 – ₹1,00,000+ (Web Application / Multi-Sprint)",
+  "₹24,000 – ₹36,000 (Website Subscription / Milestone)",
+  "₹36,000 – ₹50,000 (Custom Engineering / Multi-Page)",
+  "₹50,000 – ₹1,00,000+ (Web Application / E-Commerce Store)",
   "Custom / Retainer Scope",
 ];
 
-export default function QuoteForm({ initialService, initialPlan, initialAnimation }: QuoteFormProps) {
+export default function QuoteForm({ initialService, initialPlan, initialAnimation, initialHosting }: QuoteFormProps) {
   const searchParams = useSearchParams();
 
   const paramService = searchParams.get("service") || initialService || "custom-coded";
   const paramPlan = searchParams.get("plan") || initialPlan || "subscription";
   const paramAnim = searchParams.get("animation") === "true" || initialAnimation || false;
+  const rawHosting = searchParams.get("hosting") || initialHosting;
+  const paramHosting = rawHosting === "grow-invicta" || rawHosting === "managed" ? "grow-invicta" : "client-provided";
 
   const [formData, setFormData] = useState({
     fullName: "",
@@ -55,7 +58,7 @@ export default function QuoteForm({ initialService, initialPlan, initialAnimatio
     existingWebsiteUrl: "",
     requirement: "",
     timeline: "Express Sprint (3–7 Days Staging)",
-    budget: "₹12,000 – ₹25,000 (Website Subscription / Sprint)",
+    budget: "₹24,000 – ₹36,000 (Website Subscription / Milestone)",
     honeypot: "",
   });
 
@@ -63,6 +66,7 @@ export default function QuoteForm({ initialService, initialPlan, initialAnimatio
   const [dynamicDetails, setDynamicDetails] = useState<Record<string, any>>({
     plan: paramPlan,
     animationUpgrade: paramAnim,
+    hostingPreference: paramHosting,
     approxPages: "1 to 8 Pages",
     websiteType: "New Build",
     shopifyType: "New Storefront",
@@ -82,6 +86,13 @@ export default function QuoteForm({ initialService, initialPlan, initialAnimatio
       setDynamicDetails((prev) => ({
         ...prev,
         animationUpgrade: searchParams.get("animation") === "true",
+      }));
+    }
+    if (searchParams.get("hosting")) {
+      const h = searchParams.get("hosting");
+      setDynamicDetails((prev) => ({
+        ...prev,
+        hostingPreference: h === "grow-invicta" || h === "managed" ? "grow-invicta" : "client-provided",
       }));
     }
   }, [searchParams]);
@@ -125,6 +136,14 @@ export default function QuoteForm({ initialService, initialPlan, initialAnimatio
       if (dynamicDetails && Object.keys(dynamicDetails).length > 0) {
         dynamicDetailsFormatted = Object.entries(dynamicDetails)
           .map(([k, v]) => {
+            if (k === "hostingPreference") {
+              const label = "Hosting & Domain Preference";
+              const val =
+                v === "grow-invicta"
+                  ? "Option A — Hosting & Domain by Grow Invicta (Pending configuration — Quoted at actuals)"
+                  : "Option B — I Have My Own Hosting & Domain (Client-hosted — $0 extra charges)";
+              return `${label}: ${val}`;
+            }
             const label = k.replace(/([A-Z])/g, " $1").replace(/^./, (s) => s.toUpperCase());
             return `${label}: ${typeof v === "object" ? JSON.stringify(v) : v}`;
           })
@@ -160,23 +179,42 @@ export default function QuoteForm({ initialService, initialPlan, initialAnimatio
         botcheck: "",
       };
 
-      const response = await fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify(payload),
-      });
+      const response = await fetch("/api/quote", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify({
+            fullName: formData.fullName,
+            businessName: formData.businessName,
+            email: formData.email,
+            phone: formData.phone,
+            country: formData.country,
+            service: formData.service,
+            existingWebsiteUrl: formData.existingWebsiteUrl,
+            requirement: formData.requirement,
+            timeline: formData.timeline,
+            budget: formData.budget,
+            dynamicDetails: {
+              ...dynamicDetails,
+              hostingPreferenceText:
+                dynamicDetails.hostingPreference === "grow-invicta"
+                  ? "Option A — Hosting & Domain by Grow Invicta (Pending configuration — Quoted at actuals)"
+                  : "Option B — I Have My Own Hosting & Domain (Client-hosted — $0 extra charges)",
+            },
+            honeypot: formData.honeypot,
+          }),
+        });
 
-      const resJson = await response.json();
+        const resJson = await response.json();
 
-      if (response.ok && resJson.success) {
-        setStatus("success");
-      } else {
-        setErrorMessage(resJson.message || "Failed to submit quote request. Please try again.");
-        setStatus("error");
-      }
+        if (response.ok && resJson.success) {
+          setStatus("success");
+        } else {
+          setErrorMessage(resJson.error || resJson.message || "Failed to submit quote request. Please try again.");
+          setStatus("error");
+        }
     } catch (err) {
       console.error("Submission error:", err);
       setErrorMessage("Network error. Please check your connection and try again.");
@@ -185,6 +223,45 @@ export default function QuoteForm({ initialService, initialPlan, initialAnimatio
   };
 
   const selectedServiceObj = SERVICE_OPTIONS.find((s) => s.id === formData.service) || SERVICE_OPTIONS[0];
+
+  // Calculate Live Website Price Breakdown
+  const getWebsitePriceBreakdown = () => {
+    const isCustomCoded = formData.service === "custom-coded";
+    const isWordPress = formData.service === "wordpress";
+    if (!isCustomCoded && !isWordPress) return null;
+
+    const plan = dynamicDetails.plan || "subscription";
+    const hasAnim = isCustomCoded && !!dynamicDetails.animationUpgrade;
+    const hostingChoice = dynamicDetails.hostingPreference || "client-provided";
+
+    let baseInr = 0;
+    if (isCustomCoded) {
+      baseInr = plan === "subscription" ? 30000 : 36000;
+    } else {
+      baseInr = plan === "subscription" ? 24000 : 30000;
+    }
+
+    const animInr = hasAnim ? 10000 : 0;
+    const totalBuildInr = baseInr + animInr;
+
+    return {
+      serviceTitle: isCustomCoded ? "Custom Coded Website" : "WordPress CMS",
+      planLabel: plan === "subscription" ? "Subscription" : "One-Time",
+      basePriceInr: `₹${baseInr.toLocaleString("en-IN")}`,
+      animPriceInr: hasAnim ? "+₹10,000" : null,
+      totalBuildInr: `₹${totalBuildInr.toLocaleString("en-IN")}`,
+      hostingChoice,
+      isHostingConfigured: hostingChoice === "client-provided",
+      hostingLabel:
+        hostingChoice === "grow-invicta"
+          ? "Option A — Hosting & Domain by Grow Invicta"
+          : "Option B — I Have My Own Hosting & Domain",
+      hostingCostNote:
+        hostingChoice === "grow-invicta"
+          ? "Pending configuration (Quoted at actuals)"
+          : "₹0 (Client Provided)",
+    };
+  };
 
   return (
     <BorderGlow
@@ -248,7 +325,7 @@ export default function QuoteForm({ initialService, initialPlan, initialAnimatio
                   existingWebsiteUrl: "",
                   requirement: "",
                   timeline: "Express Sprint (3–7 Days Staging)",
-                  budget: "₹12,000 – ₹25,000 (Website Subscription / Sprint)",
+                  budget: "₹24,000 – ₹36,000 (Website Subscription / Milestone)",
                   honeypot: "",
                 });
                 setStatus("idle");
@@ -462,6 +539,139 @@ export default function QuoteForm({ initialService, initialPlan, initialAnimatio
                       </label>
                     </div>
                   )}
+
+                  {/* Hosting & Domain Preference Selector */}
+                  <div className="sm:col-span-2 pt-3 border-t border-[var(--border-subtle)] space-y-2.5">
+                    <div className="flex items-center justify-between">
+                      <span className="block text-[11px] font-mono uppercase text-[var(--text-muted)] font-semibold">
+                        Hosting &amp; Domain Preference *
+                      </span>
+                      <span className="text-[10px] font-mono text-[#7C3AED] bg-[#7C3AED]/10 border border-[#7C3AED]/30 px-1.5 py-0.5 rounded-[2px]">
+                        Required Choice
+                      </span>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                      {/* Option B: Client Provided */}
+                      <button
+                        type="button"
+                        onClick={() => setDynamicDetails({ ...dynamicDetails, hostingPreference: "client-provided" })}
+                        className={`p-3.5 text-left border rounded-[2px] transition-all flex items-start gap-3 ${
+                          dynamicDetails.hostingPreference === "client-provided"
+                            ? "bg-[#00D084]/10 border-[#00D084] shadow-[0_0_12px_rgba(0,208,132,0.15)]"
+                            : "bg-[var(--section-bg)] border-[var(--border)] hover:border-[var(--border-hover)]"
+                        }`}
+                      >
+                        <div
+                          className={`w-4 h-4 rounded-full border shrink-0 mt-0.5 flex items-center justify-center transition-colors ${
+                            dynamicDetails.hostingPreference === "client-provided"
+                              ? "bg-[#00D084] border-[#00D084]"
+                              : "border-[var(--border)] bg-[var(--border-subtle)]"
+                          }`}
+                        >
+                          {dynamicDetails.hostingPreference === "client-provided" && (
+                            <span className="w-1.5 h-1.5 rounded-full bg-black" />
+                          )}
+                        </div>
+                        <div className="min-w-0 flex-1">
+                          <div className="flex items-center justify-between gap-1 flex-wrap">
+                            <span className="text-xs font-bold text-[var(--text-primary)]">
+                              Option B — I Have My Own Hosting &amp; Domain
+                            </span>
+                            <span className="text-[10px] font-mono font-semibold text-[#00D084] px-1.5 py-0.2 bg-[#00D084]/15 border border-[#00D084]/40 rounded-[2px]">
+                              ₹0 Extra
+                            </span>
+                          </div>
+                          <p className="text-[11px] text-[var(--text-secondary)] mt-1.5 leading-relaxed">
+                            Customer provides their own hosting and domain. You must already have, or arrange, a suitable domain and hosting plan. Grow Invicta builds and configures on your hosting, subject to technical compatibility and access being provided.
+                          </p>
+                        </div>
+                      </button>
+
+                      {/* Option A: Managed by Grow Invicta */}
+                      <button
+                        type="button"
+                        onClick={() => setDynamicDetails({ ...dynamicDetails, hostingPreference: "grow-invicta" })}
+                        className={`p-3.5 text-left border rounded-[2px] transition-all flex items-start gap-3 ${
+                          dynamicDetails.hostingPreference === "grow-invicta"
+                            ? "bg-[#7C3AED]/15 border-[#7C3AED] shadow-[0_0_12px_rgba(124,58,237,0.2)]"
+                            : "bg-[var(--section-bg)] border-[var(--border)] hover:border-[var(--border-hover)]"
+                        }`}
+                      >
+                        <div
+                          className={`w-4 h-4 rounded-full border shrink-0 mt-0.5 flex items-center justify-center transition-colors ${
+                            dynamicDetails.hostingPreference === "grow-invicta"
+                              ? "bg-[#7C3AED] border-[#7C3AED]"
+                              : "border-[var(--border)] bg-[var(--border-subtle)]"
+                          }`}
+                        >
+                          {dynamicDetails.hostingPreference === "grow-invicta" && (
+                            <span className="w-1.5 h-1.5 rounded-full bg-white" />
+                          )}
+                        </div>
+                        <div className="min-w-0 flex-1">
+                          <div className="flex items-center justify-between gap-1 flex-wrap">
+                            <span className="text-xs font-bold text-[var(--text-primary)]">
+                              Option A — Hosting &amp; Domain by Grow Invicta
+                            </span>
+                            <span className="text-[10px] font-mono font-semibold text-amber-400 px-1.5 py-0.2 bg-amber-400/10 border border-amber-400/30 rounded-[2px]">
+                              Config Required
+                            </span>
+                          </div>
+                          <p className="text-[11px] text-[var(--text-secondary)] mt-1.5 leading-relaxed">
+                            Grow Invicta manages website hosting and domain arrangements. Applicable hosting and domain charges apply separately (Pending configuration — Quoted at actuals based on domain extension &amp; server resources).
+                          </p>
+                        </div>
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* Dynamic Live Price Breakdown Preview */}
+                  {(() => {
+                    const breakdown = getWebsitePriceBreakdown();
+                    if (!breakdown) return null;
+                    return (
+                      <div className="sm:col-span-2 p-3.5 neo-card-inset border border-[var(--border)] rounded-[2px] space-y-2 text-xs font-mono">
+                        <div className="flex items-center justify-between pb-1 border-b border-[var(--border-subtle)]">
+                          <span className="text-[10px] uppercase tracking-wider text-[var(--text-muted)] font-semibold">
+                            LIVE PACKAGE BREAKDOWN
+                          </span>
+                          <span className="text-[10px] text-[#7C3AED] font-semibold">
+                            {breakdown.serviceTitle}
+                          </span>
+                        </div>
+                        <div className="flex justify-between items-center text-[var(--text-secondary)]">
+                          <span>Base Website ({breakdown.planLabel}):</span>
+                          <span className="font-semibold text-[var(--text-primary)]">{breakdown.basePriceInr}</span>
+                        </div>
+                        {breakdown.animPriceInr && (
+                          <div className="flex justify-between items-center text-[#7C3AED]">
+                            <span>Animation Website Upgrade:</span>
+                            <span className="font-semibold">{breakdown.animPriceInr}</span>
+                          </div>
+                        )}
+                        <div className="flex justify-between items-center text-[var(--text-secondary)]">
+                          <span>Hosting &amp; Domain Selection:</span>
+                          <span className={breakdown.isHostingConfigured ? "text-[#00D084] font-semibold" : "text-amber-400 font-semibold"}>
+                            {breakdown.hostingCostNote}
+                          </span>
+                        </div>
+                        <div className="pt-2 border-t border-[var(--border-subtle)] flex justify-between items-baseline">
+                          <span className="font-bold text-[var(--text-primary)]">Total Package Estimate:</span>
+                          <div className="text-right">
+                            <span className="text-base font-bold text-[var(--text-primary)]">
+                              {breakdown.totalBuildInr}
+                            </span>
+                            {!breakdown.isHostingConfigured && (
+                              <span className="block text-[10px] text-amber-400 font-mono">
+                                + Hosting &amp; Domain charges (To be configured)
+                              </span>
+                            )}
+                          </div>
+                        </div>
+                      </div>
+                    );
+                  })()}
                 </div>
               </div>
             )}

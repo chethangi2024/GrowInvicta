@@ -29,6 +29,7 @@ export default function InquiryForm({
     email: "",
     websiteUrl: "",
     serviceNeeded: defaultService,
+    hostingPreference: "client-provided",
     targetTimeline: timelineOptions[0]?.value || "express",
     projectDetails: "",
     consent: false,
@@ -36,16 +37,53 @@ export default function InquiryForm({
 
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!formData.consent) {
       alert("Please accept the privacy consent checkbox to proceed.");
       return;
     }
     setStatus("submitting");
-    setTimeout(() => {
-      setStatus("success");
-    }, 800);
+
+    const isWebsite =
+      formData.serviceNeeded === "custom-coded" ||
+      formData.serviceNeeded === "wordpress";
+
+    try {
+      const response = await fetch("/api/quote", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          fullName: formData.name,
+          email: formData.email,
+          phone: "Direct Brief",
+          existingWebsiteUrl: formData.websiteUrl,
+          service: formData.serviceNeeded,
+          timeline: formData.targetTimeline,
+          requirement: formData.projectDetails || "Direct brief submission from Inquiry Form",
+          dynamicDetails: isWebsite
+            ? {
+                hostingPreference: formData.hostingPreference,
+                hostingPreferenceText:
+                  formData.hostingPreference === "grow-invicta"
+                    ? "Option A — Hosting & Domain by Grow Invicta (Pending configuration — Quoted at actuals)"
+                    : "Option B — I Have My Own Hosting & Domain (Client-hosted — $0 extra charges)",
+              }
+            : undefined,
+        }),
+      });
+      const resJson = await response.json();
+      if (response.ok && resJson.success) {
+        setStatus("success");
+      } else {
+        setStatus("error");
+      }
+    } catch {
+      setStatus("error");
+    }
   };
 
   return (
@@ -158,6 +196,60 @@ export default function InquiryForm({
               </select>
             </div>
           </div>
+
+          {/* Hosting & Domain Preference for Website Services */}
+          {(formData.serviceNeeded === "custom-coded" || formData.serviceNeeded === "wordpress") && (
+            <div className="p-3.5 bg-[var(--section-bg)] border border-[var(--border)] rounded-[2px] space-y-2.5">
+              <div className="flex items-center justify-between">
+                <span className="block text-[11px] font-mono uppercase text-[var(--text-muted)] font-semibold">
+                  Hosting &amp; Domain Preference *
+                </span>
+                <span className="text-[10px] font-mono text-[#7C3AED] bg-[#7C3AED]/10 border border-[#7C3AED]/30 px-1.5 py-0.5 rounded-[2px]">
+                  Required Selection
+                </span>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <button
+                  type="button"
+                  onClick={() => setFormData({ ...formData, hostingPreference: "client-provided" })}
+                  className={`p-3 text-left border rounded-[2px] transition-all flex items-start gap-2.5 ${
+                    formData.hostingPreference === "client-provided"
+                      ? "bg-[#00D084]/10 border-[#00D084]"
+                      : "bg-[#111318] border-[var(--border)]"
+                  }`}
+                >
+                  <div className={`w-3.5 h-3.5 rounded-full border shrink-0 mt-0.5 flex items-center justify-center ${formData.hostingPreference === "client-provided" ? "bg-[#00D084] border-[#00D084]" : "border-[var(--border)]"}`}>
+                    {formData.hostingPreference === "client-provided" && <span className="w-1.5 h-1.5 rounded-full bg-black" />}
+                  </div>
+                  <div className="text-xs">
+                    <span className="font-bold text-[var(--text-primary)] block">Option B — I Have My Own Hosting &amp; Domain</span>
+                    <span className="text-[10px] font-mono text-[#00D084]">₹0 / Client-Hosted</span>
+                    <span className="block text-[11px] text-[var(--text-secondary)] mt-1">You provide domain &amp; hosting. Grow Invicta builds on your server.</span>
+                  </div>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setFormData({ ...formData, hostingPreference: "grow-invicta" })}
+                  className={`p-3 text-left border rounded-[2px] transition-all flex items-start gap-2.5 ${
+                    formData.hostingPreference === "grow-invicta"
+                      ? "bg-[#7C3AED]/15 border-[#7C3AED]"
+                      : "bg-[#111318] border-[var(--border)]"
+                  }`}
+                >
+                  <div className={`w-3.5 h-3.5 rounded-full border shrink-0 mt-0.5 flex items-center justify-center ${formData.hostingPreference === "grow-invicta" ? "bg-[#7C3AED] border-[#7C3AED]" : "border-[var(--border)]"}`}>
+                    {formData.hostingPreference === "grow-invicta" && <span className="w-1.5 h-1.5 rounded-full bg-white" />}
+                  </div>
+                  <div className="text-xs">
+                    <span className="font-bold text-[var(--text-primary)] block">Option A — Hosting &amp; Domain by Grow Invicta</span>
+                    <span className="text-[10px] font-mono text-amber-400">Config Required (At actuals)</span>
+                    <span className="block text-[11px] text-[var(--text-secondary)] mt-1">Grow Invicta manages domain &amp; server. Applicable hosting charges apply separately.</span>
+                  </div>
+                </button>
+              </div>
+            </div>
+          )}
 
           <div>
             <label className="block text-[11px] font-mono uppercase text-[var(--text-secondary)] mb-1">

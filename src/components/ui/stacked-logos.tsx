@@ -42,7 +42,8 @@ export const DEFAULT_CLIENT_LOGOS: ClientLogo[][] = [
     { name: "Ninchana Public School", src: "/client-logos/Ninchana Public School.webp", category: "Institutional" },
   ],
   [
-    { name: "Dr. Vamsi Clinic", src: "/client-logos/Dr. Vamsi Clinic.webp", category: "Healthcare" },
+    // Temporarily removed from active client list per request:
+    // { name: "Dr. Vamsi Clinic", src: "/client-logos/Dr. Vamsi Clinic.webp", category: "Healthcare" },
     { name: "Elite Construction", src: "/client-logos/Elite Construction.webp", category: "Engineering" },
     { name: "Marvel", src: "/client-logos/Marvel.webp", category: "Retail Brand" },
     { name: "Totem Design Cult", src: "/client-logos/Totem Design Cult.webp", category: "Architecture" },

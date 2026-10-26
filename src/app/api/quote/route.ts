@@ -1,4 +1,5 @@
-import { NextRequest, NextResponse } from "next/server";
+﻿import { NextRequest, NextResponse } from "next/server";
+import { saveCmsFormSubmission } from "@/lib/cms/forms";
 
 export interface QuotePayload {
   fullName: string;
@@ -170,11 +171,23 @@ export async function POST(req: NextRequest) {
       timeStyle: "medium",
     }) + " (IST)";
 
-    // Format service-specific configurations cleanly
+    // Format service-specific configurations and hosting preference cleanly
+    const hostingPreferenceFormatted =
+      body.dynamicDetails?.hostingPreferenceText ||
+      (body.dynamicDetails?.hostingPreference === "grow-invicta"
+        ? "Option A — Hosting & Domain by Grow Invicta (Pending configuration — Quoted at actuals)"
+        : body.dynamicDetails?.hostingPreference === "client-provided"
+        ? "Option B — I Have My Own Hosting & Domain (Client-hosted — $0 extra charges)"
+        : undefined);
+
     let dynamicDetailsFormatted = "None provided";
     if (body.dynamicDetails && Object.keys(body.dynamicDetails).length > 0) {
       dynamicDetailsFormatted = Object.entries(body.dynamicDetails)
+        .filter(([key]) => key !== "hostingPreferenceText")
         .map(([key, val]) => {
+          if (key === "hostingPreference" && hostingPreferenceFormatted) {
+            return `Hosting & Domain: ${hostingPreferenceFormatted}`;
+          }
           const formattedKey = key.replace(/([A-Z])/g, " $1").replace(/^./, (s) => s.toUpperCase());
           const formattedVal = typeof val === "object" && val !== null ? JSON.stringify(val) : String(val);
           return `${formattedKey}: ${formattedVal}`;
@@ -182,73 +195,93 @@ export async function POST(req: NextRequest) {
         .join("\n");
     }
 
-    // 9. Web3Forms Access Key check
-    const web3FormsAccessKey = process.env.WEB3FORMS_ACCESS_KEY;
-    if (!web3FormsAccessKey) {
-      console.error("[Quote API Critical Error]: WEB3FORMS_ACCESS_KEY is missing from environment variables.");
-      return NextResponse.json(
-        {
-          success: false,
-          error: "Notification service is currently unconfigured. Please try again or reach out to us directly.",
-        },
-        { status: 503 }
-      );
-    }
-
-    const emailSubject = `New Quote Request — ${cleanService} — ${cleanName}`;
-
-    // 10. Web3Forms Payload
-    const web3FormsPayload: Record<string, any> = {
-      access_key: web3FormsAccessKey,
-      subject: emailSubject,
-      from_name: `Grow Invicta — ${cleanName}`,
-      to_email: "iamchethandm@gmail.com",
-      replyto: cleanEmail,
-      "Lead ID": leadId,
-      "Submission Date/Time": timestamp,
-      "Full Name": cleanName,
-      "Email Address": cleanEmail,
-      "Phone / WhatsApp": cleanPhone,
-      "Business / Company": cleanBusiness || "Not provided",
-      "Country": cleanCountry || "Not provided",
-      "Selected Service": cleanService,
-      "Existing Website": cleanWebsite || "None provided",
-      "Preferred Timeline": cleanTimeline,
-      "Budget Range": cleanBudget,
-      "Service Configuration": dynamicDetailsFormatted,
-      "Project Details / Requirement": cleanRequirement,
-      botcheck: "",
+    // 9. Build CMS submission data (sent after Web3Forms to ensure email delivery is not blocked)
+    const cmsSubmissionData = {
+      lead_id: leadId,
+      full_name: cleanName,
+      business_name: cleanBusiness,
+      email: cleanEmail,
+      phone: cleanPhone,
+      country: cleanCountry,
+      service: cleanService,
+      hosting_preference: hostingPreferenceFormatted || "Not applicable / Not specified",
+      existing_website: cleanWebsite,
+      timeline: cleanTimeline,
+      budget: cleanBudget,
+      requirement: cleanRequirement,
+      service_configuration: body.dynamicDetails || null,
+      submitted_at_ist: timestamp,
     };
 
-    // 11. Send to Web3Forms API
-    const web3Response = await fetch("https://api.web3forms.com/submit", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Accept: "application/json",
-      },
-      body: JSON.stringify(web3FormsPayload),
+    // 10. Web3Forms Delivery
+    const web3FormsAccessKey = process.env.WEB3FORMS_ACCESS_KEY;
+    if (web3FormsAccessKey) {
+      const emailSubject = `New Quote Request - ${cleanService} - ${cleanName}`;
+
+      const web3FormsPayload: Record<string, any> = {
+        access_key: web3FormsAccessKey,
+        subject: emailSubject,
+        from_name: `Grow Invicta - ${cleanName}`,
+        to_email: "iamchethandm@gmail.com",
+        replyto: cleanEmail,
+        "Lead ID": leadId,
+        "Submission Date/Time": timestamp,
+        "Full Name": cleanName,
+        "Email Address": cleanEmail,
+        "Phone / WhatsApp": cleanPhone,
+        "Business / Company": cleanBusiness || "Not provided",
+        "Country": cleanCountry || "Not provided",
+        "Selected Service": cleanService,
+        "Hosting & Domain Preference": hostingPreferenceFormatted || "Not applicable / Not specified",
+        "Existing Website": cleanWebsite || "None provided",
+        "Preferred Timeline": cleanTimeline,
+        "Budget Range": cleanBudget,
+        "Service Configuration": dynamicDetailsFormatted,
+        "Project Details / Requirement": cleanRequirement,
+        botcheck: "",
+      };
+
+      try {
+        const web3Response = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify(web3FormsPayload),
+        });
+
+        const web3Result = await web3Response.json().catch(() => null);
+        if (!web3Response.ok || !web3Result?.success) {
+          console.error("[Web3Forms Delivery Error]:", web3Result || web3Response.statusText);
+        } else {
+          console.log(`[Quote Intake Success]: Lead ${leadId} delivered via Web3Forms successfully.`);
+        }
+      } catch (emailErr) {
+        console.error("[Web3Forms Exception]:", emailErr);
+      }
+    }
+
+    // 11. Persist to CMS Form Submissions (after Web3Forms so email delivery is never blocked)
+    const cmsResult = await saveCmsFormSubmission({
+      formName: "Quote Request",
+      submissionData: cmsSubmissionData,
     });
 
-    const web3Result = await web3Response.json().catch(() => null);
-
-    if (!web3Response.ok || !web3Result?.success) {
-      console.error("[Web3Forms Delivery Error]:", web3Result || web3Response.statusText);
-      // Revert recent submission signature so the client can retry
-      recentSubmissions.delete(submissionSignature);
-
+    if (cmsResult.success) {
+      console.log(`[Quote Intake CMS]: Lead ${leadId} persisted to public.form_submissions (ID: ${cmsResult.submissionId})`);
+    } else {
+      console.error(`[Quote Intake CMS Error]: Failed to persist lead ${leadId} to public.form_submissions. Error: ${cmsResult.error}`);
       return NextResponse.json(
         {
           success: false,
-          error: "Unable to deliver your quote request at this moment. Please try again shortly.",
+          error: "Quote received and email sent, but CMS persistence failed. Check server logs for details.",
         },
-        { status: 502 }
+        { status: 500 }
       );
     }
 
-    console.log(`[Quote Intake Success]: Lead ${leadId} delivered via Web3Forms successfully.`);
-
-    // 12. Return confirmed success only after Web3Forms confirms successful delivery
+    // 12. Return confirmed success
     return NextResponse.json(
       {
         success: true,

@@ -19,6 +19,8 @@ export interface NavItem {
 export interface SpotlightNavbarProps {
   items?: NavItem[];
   className?: string;
+  logoUrl?: string;
+  logoAlt?: string;
 }
 
 export function SpotlightNavbar({
@@ -31,6 +33,8 @@ export function SpotlightNavbar({
     { label: "Contact", href: "/contact" },
   ],
   className,
+  logoUrl,
+  logoAlt,
 }: SpotlightNavbarProps) {
   const navRef = useRef<HTMLElement>(null);
   const pathname = usePathname();

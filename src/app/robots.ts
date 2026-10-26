@@ -1,11 +1,17 @@
-import { MetadataRoute } from "next";
+import { MetadataRoute } from 'next';
+import { getCmsSeoSettings } from '@/lib/cms/seo';
 
-export default function robots(): MetadataRoute.Robots {
+export default async function robots(): Promise<MetadataRoute.Robots> {
+  const seo = await getCmsSeoSettings();
+  const isIndexed = seo?.robots_indexing ?? true;
+  const baseUrl = (seo?.canonical_base_url || 'https://growinvicta.com').replace(/\/+$/, '');
+
   return {
     rules: {
-      userAgent: "*",
-      allow: "/",
+      userAgent: '*',
+      allow: isIndexed ? '/' : '',
+      disallow: isIndexed ? undefined : '/',
     },
-    sitemap: "https://growinvicta.com/sitemap.xml",
+    sitemap: baseUrl + '/sitemap.xml',
   };
 }

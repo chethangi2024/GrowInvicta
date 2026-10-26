@@ -3,9 +3,16 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { ChevronDown, ArrowUpRight } from "lucide-react";
-import { HOME_FAQS } from "@/lib/constants";
+import type { FaqItem } from '@/lib/cms/faqs';
 
-export default function HomeFaqSection() {
+export interface HomeFaqSectionProps {
+  faqs?: FaqItem[];
+}
+
+export default function HomeFaqSection({ faqs = [] }: HomeFaqSectionProps) {
+  if (!faqs || faqs.length === 0) {
+    return null;
+  }
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   const toggleFaq = (index: number) => {
@@ -28,7 +35,7 @@ export default function HomeFaqSection() {
         </div>
 
         <div className="max-w-4xl divide-y divide-[var(--border)] border-t border-b border-[var(--border)] gsap-stagger-container">
-          {HOME_FAQS.map((faq, index) => {
+          {faqs.map((faq, index) => {
             const isOpen = openIndex === index;
             return (
               <div key={index} className="py-6 gsap-stagger-item">

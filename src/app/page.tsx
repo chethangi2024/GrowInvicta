@@ -10,7 +10,7 @@ import MilestoneTimeline from "@/components/home/MilestoneTimeline";
 import PortfolioShowcase from "@/components/home/PortfolioShowcase";
 import GrowthTechnicalCapabilities from "@/components/home/GrowthTechnicalCapabilities";
 import StackedLogos from "@/components/ui/stacked-logos";
-import { HOME_FAQS } from "@/lib/constants";
+import { getCmsFaqs } from '@/lib/cms/faqs';
 
 export const metadata: Metadata = {
   title: "Grow Invicta | Web Development & Digital Growth Agency",
@@ -137,10 +137,15 @@ const professionalServiceSchema = {
   },
 };
 
-const faqPageSchema = {
+export const revalidate = 60;
+
+export default async function HomePage() {
+  const faqs = await getCmsFaqs();
+
+  const faqPageSchema = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  mainEntity: HOME_FAQS.map((faq) => ({
+  mainEntity: (faqs || []).map((faq) => ({
     "@type": "Question",
     name: faq.q,
     acceptedAnswer: {
@@ -149,8 +154,6 @@ const faqPageSchema = {
     },
   })),
 };
-
-export default function HomePage() {
   return (
     <div className="w-full bg-[var(--page-bg)] text-[var(--text-primary)]">
       {/* Schema Injection */}
@@ -160,12 +163,14 @@ export default function HomePage() {
           __html: JSON.stringify(professionalServiceSchema),
         }}
       />
+      {faqs && faqs.length > 0 && (
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(faqPageSchema),
         }}
       />
+      )}
 
       {/* 01: HERO: GSAP ScrollTrigger 240-Frame Canvas Scrollytelling Hero (LOCKED) */}
       <ScrollytellingHero />
