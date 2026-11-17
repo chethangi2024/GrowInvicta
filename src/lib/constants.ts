@@ -541,17 +541,30 @@ export interface ClientWebsiteProject {
 
 export const CLIENT_WEBSITES: ClientWebsiteProject[] = [
   {
+    title: "Aanchal Malhotra",
+    url: "https://aanchalmalhotra.vercel.app/",
+    category: "Oral Historian & Author Platform",
+    image: "/client-websites/aanchalmalhotra.vercel.app.webp",
+  },
+  {
+    title: "Jagadev Associates LLP",
+    url: "https://jagadev.vercel.app/",
+    category: "Tax, Legal & Corporate Compliance",
+    image: "/client-websites/jagadev.vercel.app.webp",
+  },
+  {
     title: "Svastha Hospital",
     url: "https://www.svasthahospital.com",
     category: "Healthcare & Multi-Specialty Hospital",
     image: "/client-websites/www.svasthahospital.com.webp",
   },
-  {
-    title: "Nethra Drishti Eye Hospital",
-    url: "https://www.nethradrishtieyehospital.care",
-    category: "Ophthalmology & Surgical Hospital",
-    image: "/client-websites/www.nethradrishtieyehospital.care.webp",
-  },
+  // Inactive / Domain expired - removed from active portfolio display:
+  // {
+  //   title: "Nethra Drishti Eye Hospital",
+  //   url: "https://www.nethradrishtieyehospital.care",
+  //   category: "Ophthalmology & Surgical Hospital",
+  //   image: "/client-websites/www.nethradrishtieyehospital.care.webp",
+  // },
   {
     title: "Brillanze Eye Hospital",
     url: "https://www.brillanzeye.co.in",
@@ -571,12 +584,13 @@ export const CLIENT_WEBSITES: ClientWebsiteProject[] = [
     category: "Outpatient Healthcare Portal",
     image: "/client-websites/www.clinic.svasthahospital.com.webp",
   },
-  {
-    title: "Code Wizard AI Healthcare",
-    url: "https://www.healthcare.code-wizard.ai",
-    category: "AI Healthcare Systems",
-    image: "/client-websites/www.healthcare.code-wizard.ai.webp",
-  },
+  // Inactive / DNS unresolvable - removed from active portfolio display:
+  // {
+  //   title: "Code Wizard AI Healthcare",
+  //   url: "https://www.healthcare.code-wizard.ai",
+  //   category: "AI Healthcare Systems",
+  //   image: "/client-websites/www.healthcare.code-wizard.ai.webp",
+  // },
   {
     title: "Law Corp Associates",
     url: "https://www.lawcorpassociates.in",
@@ -607,12 +621,13 @@ export const CLIENT_WEBSITES: ClientWebsiteProject[] = [
     category: "Commercial Media & Production",
     image: "/client-websites/www.studiokphotography.com.webp",
   },
-  {
-    title: "Climate Bootcamp",
-    url: "https://www.climatebootcamp.in",
-    category: "Environmental & Climate Action",
-    image: "/client-websites/www.climatebootcamp.in.webp",
-  },
+  // Inactive / DNS unresolvable - removed from active portfolio display:
+  // {
+  //   title: "Climate Bootcamp",
+  //   url: "https://www.climatebootcamp.in",
+  //   category: "Environmental & Climate Action",
+  //   image: "/client-websites/www.climatebootcamp.in.webp",
+  // },
   {
     title: "Japnacs",
     url: "https://www.japnacs.in",

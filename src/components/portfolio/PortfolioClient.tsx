@@ -262,7 +262,7 @@ function PortfolioContent({ testimonials }: { testimonials?: any[] }) {
           </motion.div>
         )}
 
-        {/* TAB 2: WEBSITES (ALL 13 PRODUCTION WEBSITES) */}
+        {/* TAB 2: WEBSITES (ALL PRODUCTION WEBSITES) */}
         {activeTab === "websites" && (
           <motion.div
             key="tab-websites"

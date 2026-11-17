@@ -61,7 +61,7 @@ export default function PortfolioShowcase() {
         {/* Footer CTA Banner */}
         <div className="mt-14 p-6 neo-card-interactive flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="text-xs sm:text-sm text-[var(--text-secondary)] font-mono text-center sm:text-left">
-            View all 13+ production client websites, 26+ client brands &amp; creative assets.
+            View all {CLIENT_WEBSITES.length} production client websites, 26+ client brands &amp; creative assets.
           </div>
           <Link
             href="/portfolio"
