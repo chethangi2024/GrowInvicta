@@ -141,7 +141,7 @@ export default function PrincipalProfileImage() {
               height={1120}
               priority
               quality={95}
-              className="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.025]"
+              className="w-full h-full object-cover object-top"
               sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 420px"
             />
 

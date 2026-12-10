@@ -24,13 +24,9 @@ export default function WebsiteProjectCard({
   return (
     <div className="group block text-left h-full">
       <BorderGlow
-        className="p-0 overflow-hidden flex flex-col h-full rounded-xl transition-all duration-300 group-hover:scale-[1.015]"
+        className="p-0 overflow-hidden flex flex-col h-full rounded-xl"
         borderRadius={12}
-        edgeSensitivity={24}
-        glowRadius={32}
-        glowIntensity={1.1}
-        colors={["#7C3AED", "#FF6A00"]}
-        backgroundColor="#0F1116"
+        backgroundColor="#111318"
       >
         {/* Project Screenshot Frame with Browser Bar */}
         <div className="relative w-full aspect-[16/10] bg-[#07080A] overflow-hidden flex flex-col border-b border-[var(--border)]">
@@ -45,9 +41,9 @@ export default function WebsiteProjectCard({
               <Globe className="w-2.5 h-2.5 text-[#7C3AED] shrink-0" />
               <span className="truncate">{displayDomain}</span>
             </div>
-            <div className="flex items-center gap-1">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-              <span className="text-[9px] font-mono text-emerald-400 uppercase font-semibold">Live</span>
+            <div className="flex items-center gap-1.5">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#4CC38A]" />
+              <span className="text-[10px] font-mono text-[#4CC38A]">Live</span>
             </div>
           </div>
 
@@ -58,7 +54,7 @@ export default function WebsiteProjectCard({
               alt={`${project.title} live website platform`}
               fill
               sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-              className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
+              className="object-cover object-top transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.02]"
               priority={priority}
             />
 
@@ -73,9 +69,9 @@ export default function WebsiteProjectCard({
               className="absolute inset-0 bg-[#0A0A0C]/50 backdrop-blur-[2px] opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center z-20 cursor-pointer"
               aria-label={`Visit live website for ${project.title}`}
             >
-              <div className="px-4 py-2 bg-[var(--card-bg)] border border-[#7C3AED]/70 text-[var(--text-primary)] font-mono text-xs font-semibold flex items-center gap-2 rounded shadow-2xl transform translate-y-2 group-hover:translate-y-0 transition-transform duration-200">
-                <span>Visit Live Platform</span>
-                <ExternalLink className="w-3.5 h-3.5 text-[#FF6A00]" />
+              <div className="px-4 py-2 bg-[#111318] border border-[var(--border-hover)] text-[var(--text-primary)] text-xs font-medium flex items-center gap-2 rounded-lg shadow-xl">
+                <span>Visit live platform</span>
+                <ExternalLink strokeWidth={1.5} className="w-3.5 h-3.5 text-[var(--text-secondary)]" />
               </div>
             </a>
           </div>

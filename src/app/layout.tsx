@@ -1,5 +1,5 @@
 ﻿import type { Metadata } from "next";
-import { Poppins } from "next/font/google";
+import { Poppins, JetBrains_Mono } from "next/font/google";
 import "@/styles/globals.css";
 import dynamic from "next/dynamic";
 import Navbar from "@/components/navigation/Navbar";
@@ -15,8 +15,15 @@ const GlobalEarthBackground = dynamic(
 
 const poppins = Poppins({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800", "900"],
+  weight: ["400", "500", "600", "700"],
   variable: "--font-poppins",
+  display: "swap",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-mono",
   display: "swap",
 });
 
@@ -114,7 +121,7 @@ export default async function RootLayout({
   const safeCustomCss = sanitizeCustomCss(theme?.custom_css);
 
   return (
-    <html lang="en" className={`${poppins.variable} dark font-sans`}>
+    <html lang="en" className={`${poppins.variable} ${jetbrainsMono.variable} dark font-sans`}>
       <head>
         {themeCssVariables && (
           <style id="cms-theme-variables">{themeCssVariables}</style>

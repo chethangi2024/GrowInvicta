@@ -62,7 +62,7 @@ module.exports = {
       fontFamily: {
         sans: ["var(--font-poppins)", "Poppins", "sans-serif"],
         poppins: ["var(--font-poppins)", "Poppins", "sans-serif"],
-        mono: ["var(--font-poppins)", "Poppins", "sans-serif"],
+        mono: ["var(--font-mono)", "ui-monospace", "SFMono-Regular", "monospace"],
         display: ["var(--font-poppins)", "Poppins", "sans-serif"],
       },
       letterSpacing: {

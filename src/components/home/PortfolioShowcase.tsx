@@ -7,7 +7,7 @@ import { CLIENT_WEBSITES } from "@/lib/constants";
 const DepthCarousel = dynamic(() => import("@/components/ui/DepthCarousel"), {
   ssr: false,
   loading: () => (
-    <div className="w-full h-[400px] flex items-center justify-center text-zinc-600 font-mono text-xs">
+    <div className="w-full h-[400px] flex items-center justify-center text-[var(--text-muted)] font-mono text-xs">
       Loading visual gallery...
     </div>
   ),
@@ -15,16 +15,16 @@ const DepthCarousel = dynamic(() => import("@/components/ui/DepthCarousel"), {
 
 export default function PortfolioShowcase() {
   return (
-    <section className="spatial-section py-20 sm:py-24 lg:py-28 bg-[var(--page-bg)] border-t border-[var(--border)] overflow-hidden">
+    <section className="spatial-section py-20 lg:py-24 bg-[#07080A]/80 border-t border-[var(--border)] overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-10 sm:mb-14 gap-6 gsap-reveal-header">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-12 gap-6 gsap-reveal-header">
           <div className="max-w-2xl">
-            <span className="text-[11px] font-mono uppercase tracking-widest text-[#7C3AED] font-semibold block mb-2">
-              PORTFOLIO
+            <span className="text-xs font-mono text-[#A78BFA] block mb-2">
+              Portfolio
             </span>
-            <h2 className="text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[var(--text-primary)] leading-tight">
-              Selected work that speaks for itself.
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-[var(--text-primary)] leading-tight">
+              Selected work that speaks for itself
             </h2>
             <p className="mt-4 text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed">
               Explore our live production client platforms and web systems, built for high performance and delivered with 100% asset ownership.
@@ -33,9 +33,10 @@ export default function PortfolioShowcase() {
 
           <Link
             href="/portfolio?tab=websites"
-            className="btn-secondary self-start lg:self-auto"
+            className="btn-secondary self-start lg:self-auto shrink-0"
           >
-            <span>VIEW FULL PORTFOLIO →</span>
+            <span>View full portfolio</span>
+            <ArrowUpRight strokeWidth={1.5} className="w-4 h-4" />
           </Link>
         </div>
 
@@ -59,20 +60,16 @@ export default function PortfolioShowcase() {
         </div>
 
         {/* Footer CTA Banner */}
-        <div className="mt-14 p-6 neo-card-interactive flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="text-xs sm:text-sm text-[var(--text-secondary)] font-mono text-center sm:text-left">
+        <div className="mt-8 p-6 neo-card-interactive flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div className="text-sm text-[var(--text-secondary)]">
             View all {CLIENT_WEBSITES.length} production client websites, 26+ client brands &amp; creative assets.
           </div>
-          <Link
-            href="/portfolio"
-            className="btn-primary text-xs shrink-0"
-          >
-            <span>Explore Entire Portfolio</span>
-            <ArrowUpRight className="w-4 h-4" />
+          <Link href="/portfolio" className="btn-primary shrink-0">
+            <span>Explore entire portfolio</span>
+            <ArrowUpRight strokeWidth={1.5} className="w-4 h-4" />
           </Link>
         </div>
       </div>
     </section>
   );
 }
-

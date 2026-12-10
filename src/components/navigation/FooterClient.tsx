@@ -25,54 +25,58 @@ export function FooterClient({ settings, logoUrl, logoAlt }: FooterClientProps) 
   const pathname = usePathname();
   const isContactPage = pathname === "/contact";
 
+  const contactAddress =
+    settings?.contact_address?.trim() || "Bengaluru, Karnataka, India";
+  const contactEmail =
+    settings?.contact_email?.trim() || "mail@growinvicta.com";
+  const instagramUrl =
+    settings?.social_links?.instagram || "https://www.instagram.com/growinvicta/";
+  const linkedinUrl =
+    settings?.social_links?.linkedin || "https://www.linkedin.com/company/grow-invicta/";
+
   return (
-    <footer className="spatial-section bg-[var(--page-bg)] border-t border-[var(--border)] pt-20 pb-12 text-[var(--text-secondary)]">
+    <footer className="spatial-section bg-[#07080A]/90 backdrop-blur-md border-t border-[var(--border)] py-20 text-[var(--text-secondary)]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Pre-Footer Conversion Statement (Rendered on ALL pages EXCEPT /contact) */}
         {!isContactPage && (
-          <BorderGlow
-            className="p-8 sm:p-14 mb-20 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8"
-            borderRadius={2}
-            glowRadius={36}
-            glowIntensity={1.15}
-            colors={["#7C3AED", "#FF6A00"]}
-            
-          >
+          <BorderGlow className="p-6 sm:p-8 mb-16 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
             <div className="max-w-xl">
-              <span className="text-[11px] font-mono tracking-widest uppercase text-[var(--text-muted)] mb-3 block">
-                Start Your Sprint
+              <span className="text-xs font-mono text-[var(--text-muted)] mb-2 block">
+                Start your sprint
               </span>
-              <h3 className="text-3xl sm:text-4xl font-bold text-[var(--text-primary)] tracking-tight leading-tight">
+              <h3 className="text-2xl sm:text-3xl font-semibold text-[var(--text-primary)] tracking-tight leading-snug">
                 Ready to launch without agency lock-in?
               </h3>
               <p className="text-[var(--text-secondary)] text-sm mt-3 leading-relaxed">
                 Receive your 3–7 day express staging prototype and 100% full asset, source code, and infrastructure handover.
               </p>
             </div>
-            <div className="flex flex-col sm:flex-row items-center gap-3 w-full lg:w-auto">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full lg:w-auto shrink-0">
               <Link
                 href="/contact?action=quote"
-                className="btn-primary w-full sm:w-auto cursor-pointer font-mono text-xs"
+                className="btn-primary w-full sm:w-auto"
               >
-                <span>GET A QUOTE ↗</span>
+                <span>Get a quote</span>
+                <ArrowUpRight strokeWidth={1.5} className="w-4 h-4" />
               </Link>
               <a
                 href="https://cal.com/iamchethandm/30mincallwithchethan"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-secondary w-full sm:w-auto cursor-pointer font-mono text-xs inline-flex items-center justify-center gap-1.5"
+                className="btn-secondary w-full sm:w-auto"
               >
-                <span>BOOK A CALL ↗</span>
+                <span>Book a call</span>
+                <ArrowUpRight strokeWidth={1.5} className="w-4 h-4" />
               </a>
             </div>
           </BorderGlow>
         )}
 
         {/* Multi-Column Links */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-16 border-b border-[var(--border)]">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 pb-12 border-b border-[var(--border)]">
           {/* Brand & Location */}
           <div className="lg:col-span-2 flex flex-col gap-4">
-            <Link href="/" className="inline-block relative h-9 w-[172px] sm:h-10 sm:w-[191px]">
+            <Link href="/" className="inline-block relative h-9 w-[172px] sm:h-10 sm:w-[188px]">
               <Image
                 src={logoUrl || "/brand/grow-invicta-logo-color.webp"}
                 alt={logoAlt || "Grow Invicta"}
@@ -80,43 +84,43 @@ export function FooterClient({ settings, logoUrl, logoAlt }: FooterClientProps) 
                 className="object-contain object-left"
               />
             </Link>
-            <p className="text-xs sm:text-sm text-[var(--text-secondary)] max-w-sm leading-relaxed mt-2">
+            <p className="text-sm text-[var(--text-secondary)] max-w-sm leading-relaxed mt-1">
               Fast-track digital experiences that launch without the agency lock-in. Custom Next.js web development, WordPress/Elementor, Shopify, web applications, SEO/GEO, video editing, and branding.
             </p>
 
-            <div className="flex flex-col gap-2 pt-4 text-xs font-mono">
+            <div className="flex flex-col gap-2 pt-3 text-xs font-mono">
               <div className="flex items-center gap-2 text-[var(--text-secondary)]">
-                <MapPin className="w-3.5 h-3.5 text-[var(--text-muted)] shrink-0" />
-                {settings?.contact_address && <span>{settings.contact_address}</span>}
+                <MapPin strokeWidth={1.5} className="w-4 h-4 text-[var(--text-muted)] shrink-0" />
+                <span>{contactAddress}</span>
               </div>
               <a
-                href={settings?.contact_email ? ('mailto:' + settings.contact_email) : '#'}
-                className="flex items-center gap-2 text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
+                href={`mailto:${contactEmail}`}
+                className="flex items-center gap-2 text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors w-fit"
               >
-                <Mail className="w-3.5 h-3.5 text-[var(--text-muted)] shrink-0" />
-                {settings?.contact_email && <span>{settings.contact_email}</span>}
+                <Mail strokeWidth={1.5} className="w-4 h-4 text-[var(--text-muted)] shrink-0" />
+                <span>{contactEmail}</span>
               </a>
 
               {/* Social Media Channels */}
               <div className="pt-3 flex items-center gap-3">
-                <span className="text-[10px] uppercase tracking-widest text-[var(--text-muted)] font-mono">
-                  Follow Us
+                <span className="text-xs text-[var(--text-muted)] font-mono">
+                  Follow us
                 </span>
                 <span className="text-[var(--border)]">|</span>
                 <div className="flex items-center gap-2">
                   <a
-                    href={settings?.social_links?.instagram || '#'}
+                    href={instagramUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="Grow Invicta on Instagram (opens in new tab)"
-                    className="p-1.5 rounded-[2px] bg-white/[0.03] hover:bg-white/[0.08] border border-white/[0.08] hover:border-[#E1306C]/60 text-[var(--text-secondary)] hover:text-white transition-all group"
+                    className="p-2 rounded-lg bg-[#111318] hover:bg-[#161922] border border-[var(--border)] hover:border-[var(--border-hover)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-[background-color,border-color,color] duration-150"
                   >
                     <svg
-                      className="w-3.5 h-3.5 transition-transform group-hover:scale-110"
+                      className="w-4 h-4"
                       viewBox="0 0 24 24"
                       fill="none"
                       stroke="currentColor"
-                      strokeWidth="2"
+                      strokeWidth="1.5"
                       strokeLinecap="round"
                       strokeLinejoin="round"
                       aria-hidden="true"
@@ -127,18 +131,18 @@ export function FooterClient({ settings, logoUrl, logoAlt }: FooterClientProps) 
                     </svg>
                   </a>
                   <a
-                    href={settings?.social_links?.linkedin || '#'}
+                    href={linkedinUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="Grow Invicta Company on LinkedIn (opens in new tab)"
-                    className="p-1.5 rounded-[2px] bg-white/[0.03] hover:bg-white/[0.08] border border-white/[0.08] hover:border-[#0077B5]/60 text-[var(--text-secondary)] hover:text-white transition-all group"
+                    className="p-2 rounded-lg bg-[#111318] hover:bg-[#161922] border border-[var(--border)] hover:border-[var(--border-hover)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-[background-color,border-color,color] duration-150"
                   >
                     <svg
-                      className="w-3.5 h-3.5 transition-transform group-hover:scale-110"
+                      className="w-4 h-4"
                       viewBox="0 0 24 24"
                       fill="none"
                       stroke="currentColor"
-                      strokeWidth="2"
+                      strokeWidth="1.5"
                       strokeLinecap="round"
                       strokeLinejoin="round"
                       aria-hidden="true"
@@ -153,16 +157,16 @@ export function FooterClient({ settings, logoUrl, logoAlt }: FooterClientProps) 
             </div>
           </div>
 
-          {/* Solutions Column (No Numbers) */}
-          <div className="flex flex-col gap-2.5">
-            <span className="text-xs font-mono uppercase tracking-widest text-[var(--text-primary)] mb-2 font-bold">
+          {/* Solutions Column */}
+          <div className="flex flex-col gap-1.5">
+            <span className="text-sm font-medium text-[var(--text-primary)] mb-2">
               Solutions
             </span>
             {SOLUTIONS.map((sol) => (
               <Link
                 key={sol.id}
                 href={`/solutions/${sol.slug}`}
-                className="text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors py-0.5"
+                className="text-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors py-1"
               >
                 {sol.title}
               </Link>
@@ -170,61 +174,61 @@ export function FooterClient({ settings, logoUrl, logoAlt }: FooterClientProps) 
           </div>
 
           {/* Company Column */}
-          <div className="flex flex-col gap-2.5">
-            <span className="text-xs font-mono uppercase tracking-widest text-[var(--text-primary)] mb-2 font-bold">
+          <div className="flex flex-col gap-1.5">
+            <span className="text-sm font-medium text-[var(--text-primary)] mb-2">
               Company
             </span>
-            <Link href="/about" className="text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors py-0.5">
+            <Link href="/about" className="text-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors py-1">
               About Grow Invicta
             </Link>
-            <Link href="/pricing" className="text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors py-0.5">
+            <Link href="/pricing" className="text-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors py-1">
               Transparent Pricing
             </Link>
-            <Link href="/faq" className="text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors py-0.5">
+            <Link href="/faq" className="text-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors py-1">
               FAQ &amp; Knowledge Base
             </Link>
-            <Link href="/portfolio" className="text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors py-0.5">
+            <Link href="/portfolio" className="text-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors py-1">
               Portfolio
             </Link>
-            <Link href="/contact?action=quote" className="text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors py-0.5">
+            <Link href="/contact?action=quote" className="text-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors py-1">
               Get a Quote
             </Link>
             <a
               href="https://cal.com/iamchethandm/30mincallwithchethan"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors py-0.5 inline-flex items-center gap-1"
+              className="text-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors py-1 inline-flex items-center gap-1"
             >
               <span>Book a Call</span>
-              <ArrowUpRight className="w-3 h-3 text-[var(--text-muted)]" />
+              <ArrowUpRight strokeWidth={1.5} className="w-3.5 h-3.5 text-[var(--text-muted)]" />
             </a>
           </div>
 
           {/* Legal Column */}
-          <div className="flex flex-col gap-2.5">
-            <span className="text-xs font-mono uppercase tracking-widest text-[var(--text-primary)] mb-2 font-bold">
+          <div className="flex flex-col gap-1.5">
+            <span className="text-sm font-medium text-[var(--text-primary)] mb-2">
               Legal &amp; Policies
             </span>
-            <Link href="/privacy" className="text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors py-0.5">
+            <Link href="/privacy" className="text-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors py-1">
               Privacy Policy
             </Link>
-            <Link href="/terms" className="text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors py-0.5">
+            <Link href="/terms" className="text-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors py-1">
               Terms of Service
             </Link>
-            <Link href="/refund" className="text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors py-0.5">
+            <Link href="/refund" className="text-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors py-1">
               Refund Policy
             </Link>
-            <Link href="/disclaimer" className="text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors py-0.5">
+            <Link href="/disclaimer" className="text-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors py-1">
               SEO &amp; Delivery Disclaimer
             </Link>
-            <Link href="/cookie-policy" className="text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors py-0.5">
+            <Link href="/cookie-policy" className="text-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors py-1">
               Cookie Policy
             </Link>
           </div>
         </div>
 
         {/* Large Editorial Background Wordmark */}
-        <div className="relative pt-12 pb-4 select-none pointer-events-none border-b border-[var(--border)] w-full flex items-center justify-center gsap-footer-wordmark">
+        <div className="relative pt-10 pb-4 select-none pointer-events-none border-b border-[var(--border)] w-full flex items-center justify-center">
           <svg
             viewBox="0 0 1400 170"
             className="w-full h-auto max-w-full block"
@@ -232,7 +236,7 @@ export function FooterClient({ settings, logoUrl, logoAlt }: FooterClientProps) 
           >
             <defs>
               <linearGradient id="footerWordmarkGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stopColor="#ffffff" stopOpacity="0.18" />
+                <stop offset="0%" stopColor="#ffffff" stopOpacity="0.16" />
                 <stop offset="100%" stopColor="#ffffff" stopOpacity="0.04" />
               </linearGradient>
             </defs>
@@ -242,10 +246,10 @@ export function FooterClient({ settings, logoUrl, logoAlt }: FooterClientProps) 
               textAnchor="middle"
               dominantBaseline="middle"
               fill="url(#footerWordmarkGrad)"
-              className="font-black uppercase"
+              className="uppercase"
               style={{
                 fontFamily: "var(--font-poppins), system-ui, sans-serif",
-                fontWeight: 900,
+                fontWeight: 700,
                 fontSize: "144px",
                 letterSpacing: "-0.04em",
               }}
@@ -256,12 +260,12 @@ export function FooterClient({ settings, logoUrl, logoAlt }: FooterClientProps) 
         </div>
 
         {/* Bottom Bar */}
-        <div className="pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs font-mono text-zinc-500 w-full">
+        <div className="pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs font-mono text-[var(--text-muted)] w-full">
           <div className="text-center md:text-left max-w-full leading-relaxed">
-            &copy; 2026 Grow Invicta. All rights reserved. High-performance digital engineering.
+            &copy; 2026 Grow Invicta. All rights reserved.
           </div>
           <div className="flex flex-wrap items-center justify-center md:justify-end gap-x-4 gap-y-2 max-w-full">
-            <div className="flex flex-wrap items-center justify-center gap-x-2.5 sm:gap-x-3 gap-y-1 text-[var(--text-muted)] text-[11px] sm:text-xs">
+            <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[var(--text-muted)] text-xs">
               <span>Speed</span>
               <span className="text-[var(--border)]">/</span>
               <span>Transparency</span>
@@ -271,20 +275,20 @@ export function FooterClient({ settings, logoUrl, logoAlt }: FooterClientProps) 
               <span>Quality</span>
             </div>
             <span className="hidden md:inline text-[var(--border)]">|</span>
-            <div className="flex items-center gap-2.5 shrink-0">
+            <div className="flex items-center gap-2 shrink-0">
               <a
-                href="https://www.instagram.com/growinvicta/"
+                href={instagramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Instagram (opens in new tab)"
-                className="text-[var(--text-muted)] hover:text-white transition-colors p-1"
+                className="text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors p-1"
               >
                 <svg
-                  className="w-3.5 h-3.5"
+                  className="w-4 h-4"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
-                  strokeWidth="2"
+                  strokeWidth="1.5"
                   strokeLinecap="round"
                   strokeLinejoin="round"
                   aria-hidden="true"
@@ -295,18 +299,18 @@ export function FooterClient({ settings, logoUrl, logoAlt }: FooterClientProps) 
                 </svg>
               </a>
               <a
-                href="https://www.linkedin.com/company/grow-invicta/"
+                href={linkedinUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LinkedIn (opens in new tab)"
-                className="text-[var(--text-muted)] hover:text-white transition-colors p-1"
+                className="text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors p-1"
               >
                 <svg
-                  className="w-3.5 h-3.5"
+                  className="w-4 h-4"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
-                  strokeWidth="2"
+                  strokeWidth="1.5"
                   strokeLinecap="round"
                   strokeLinejoin="round"
                   aria-hidden="true"

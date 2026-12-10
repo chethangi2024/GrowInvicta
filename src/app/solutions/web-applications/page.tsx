@@ -154,7 +154,7 @@ const deliverables = [
 
 export default function WebApplicationsPage() {
   return (
-    <div className="pt-28 sm:pt-32 lg:pt-36 pb-20 sm:pb-24 lg:pb-28 bg-[var(--page-bg)] text-[var(--text-primary)]">
+    <div className="pt-28 sm:pt-32 lg:pt-36 pb-20 sm:pb-24 lg:pb-28 bg-[#07080A]/80 text-[var(--text-primary)]">
       {/* Structured Data Scripts */}
       <script
         type="application/ld+json"

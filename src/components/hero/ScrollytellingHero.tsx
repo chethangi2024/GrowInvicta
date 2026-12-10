@@ -7,15 +7,15 @@ import CinematicChromeTitle from "./CinematicChromeTitle";
 import CinematicUniverseBackdrop from "./CinematicUniverseBackdrop";
 
 const SERVICES = [
-  { name: "WEBSITE DESIGN" },
-  { name: "SEO & AI SEARCH OPTIMIZATION" },
-  { name: "BUSINESS GROWTH & SOCIAL MEDIA" },
-  { name: "VIDEO EDITING" },
-  { name: "CREATIVE & BRANDING" },
+  { name: "Website design" },
+  { name: "SEO & AI search" },
+  { name: "Business growth & social" },
+  { name: "Video editing" },
+  { name: "Creative & branding" },
 ];
 
 function ScrollToExplore({
-  className = "absolute bottom-12 sm:bottom-16 left-1/2 -translate-x-1/2",
+  className = "absolute bottom-14 sm:bottom-16 left-1/2 -translate-x-1/2",
   innerRef,
 }: {
   className?: string;
@@ -26,14 +26,11 @@ function ScrollToExplore({
       ref={innerRef}
       className={`flex flex-col items-center gap-2 z-30 pointer-events-auto select-none transition-opacity duration-300 ${className}`}
     >
-      <div className="flex flex-col items-center gap-1 group cursor-pointer">
-        <span className="text-[10px] font-mono tracking-[0.25em] text-[var(--text-secondary)] uppercase font-semibold">
-          SCROLL
+      <div className="flex flex-col items-center gap-1.5">
+        <span className="text-xs font-mono text-[var(--text-muted)]">
+          Scroll to explore
         </span>
-        <span className="text-[9px] font-mono tracking-[0.2em] text-transparent bg-clip-text bg-gradient-to-r from-gi-purple via-gi-magenta to-gi-orange uppercase font-bold">
-          TO EXPLORE
-        </span>
-        <div className="w-[1px] h-6 bg-gradient-to-b from-gi-magenta via-gi-orange to-transparent animate-pulse" />
+        <div className="w-px h-6 bg-gradient-to-b from-white/40 to-transparent" />
       </div>
     </div>
   );
@@ -71,10 +68,10 @@ export default function ScrollytellingHero() {
     }
 
     const baseClass =
-      "absolute inset-0 z-20 flex flex-col justify-center px-4 sm:px-6 lg:px-12 max-w-7xl mx-auto transition-all duration-700 items-center lg:items-start text-center lg:text-left";
-    const activeClass = `${baseClass} opacity-100 translate-y-0 scale-100 pointer-events-auto visible`;
-    const exitUpClass = `${baseClass} opacity-0 -translate-y-10 scale-95 pointer-events-none invisible`;
-    const enterDownClass = `${baseClass} opacity-0 translate-y-10 scale-95 pointer-events-none invisible`;
+      "absolute inset-0 z-20 flex flex-col justify-center px-4 sm:px-6 lg:px-12 max-w-7xl mx-auto transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] items-center lg:items-start text-center lg:text-left";
+    const activeClass = `${baseClass} opacity-100 translate-y-0 pointer-events-auto visible`;
+    const exitUpClass = `${baseClass} opacity-0 -translate-y-6 pointer-events-none invisible`;
+    const enterDownClass = `${baseClass} opacity-0 translate-y-6 pointer-events-none invisible`;
 
     // Phase 0: Brand Reveal & 5 Capabilities
     p0.className = phase === 0 ? activeClass : exitUpClass;
@@ -174,53 +171,45 @@ export default function ScrollytellingHero() {
         {/* ========================================================================= */}
         <div
           ref={phase0Ref}
-          className="absolute inset-0 z-20 flex flex-col justify-center px-4 sm:px-6 lg:px-12 max-w-7xl mx-auto transition-all duration-700 pointer-events-auto items-center lg:items-start text-center lg:text-left opacity-100 translate-y-0 scale-100 visible"
+          className="absolute inset-0 z-20 flex flex-col justify-center px-4 sm:px-6 lg:px-12 max-w-7xl mx-auto transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] pointer-events-auto items-center lg:items-start text-center lg:text-left opacity-100 translate-y-0 visible"
         >
           <div className="w-full max-w-xl lg:max-w-[50vw] xl:max-w-[48vw] flex flex-col items-center lg:items-start pt-12 sm:pt-0">
             {/* Cinematic Clean Wordmark - Bright, Solid, Crisp */}
             <div className="w-full py-1">
-              <h1 className="text-[clamp(2.0rem,6.5vw,4.85rem)] font-bold font-poppins tracking-tight uppercase select-none leading-[0.94] max-w-full">
+              <h1 className="text-[clamp(2.0rem,6.5vw,4.85rem)] font-bold font-poppins tracking-tight uppercase select-none leading-[0.96] max-w-full">
                 <CinematicChromeTitle text="GROW INVICTA" />
               </h1>
             </div>
 
             {/* Crisp Strategic Narrative */}
-            <p className="mt-3 sm:mt-4 text-xs sm:text-sm md:text-base text-[var(--text-secondary)] font-normal max-w-lg leading-relaxed text-balance">
+            <p className="mt-4 text-sm sm:text-base text-[var(--text-secondary)] font-normal max-w-lg leading-relaxed text-balance">
               High-converting Next.js websites, custom WordPress CMS &amp; digital growth systems engineered with express 3–7 day live staging and 100% full asset ownership.
             </p>
 
             {/* Five Capability Items */}
-            <div className="mt-5 sm:mt-6 flex flex-wrap items-center justify-center lg:justify-start gap-2 max-w-xl select-none">
+            <div className="mt-6 flex flex-wrap items-center justify-center lg:justify-start gap-2 max-w-xl select-none">
               {SERVICES.map((srv, idx) => (
                 <div
                   key={srv.name}
                   ref={(el) => {
                     capabilityRefs.current[idx] = el;
                   }}
-                  className="group inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-md bg-white/[0.03] border border-white/[0.08] hover:border-[#A855F7]/50 hover:bg-white/[0.06] transition-all duration-200 cursor-default"
+                  className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#0D0F12]/80 border border-[var(--border)] text-xs font-mono text-[var(--text-secondary)] cursor-default"
                 >
-                  <span className="w-1 h-1 rounded-full bg-gi-orange opacity-70 group-hover:opacity-100 group-hover:scale-125 transition-all" />
-                  <span className="text-[10px] sm:text-[11px] font-mono font-medium uppercase tracking-wider text-zinc-300 group-hover:text-white transition-colors">
-                    {srv.name}
-                  </span>
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#7C3AED]/80 shrink-0" />
+                  <span>{srv.name}</span>
                 </div>
               ))}
             </div>
 
             {/* Direct Action Buttons on Phase 0 */}
-            <div className="mt-5 sm:mt-7 flex flex-row items-center justify-center lg:justify-start gap-2.5 w-auto">
-              <Link
-                href="/portfolio"
-                className="btn-primary font-mono text-xs cursor-pointer shadow-lg px-3.5 sm:px-4 py-2 sm:py-2.5 text-center"
-              >
-                <span>View Portfolio</span>
-                <ArrowUpRight className="w-3.5 h-3.5 inline ml-1" />
+            <div className="mt-8 flex flex-row items-center justify-center lg:justify-start gap-3 w-auto">
+              <Link href="/portfolio" className="btn-primary">
+                <span>View portfolio</span>
+                <ArrowUpRight strokeWidth={1.5} className="w-4 h-4" />
               </Link>
-              <Link
-                href="/contact?action=quote"
-                className="btn-secondary font-mono text-xs cursor-pointer px-3.5 sm:px-4 py-2 sm:py-2.5 text-center"
-              >
-                <span>Get A Quote</span>
+              <Link href="/contact?action=quote" className="btn-secondary">
+                <span>Get a quote</span>
               </Link>
             </div>
           </div>
@@ -231,30 +220,24 @@ export default function ScrollytellingHero() {
         {/* ========================================================================= */}
         <div
           ref={phase1Ref}
-          className="absolute inset-0 z-20 flex flex-col justify-center px-4 sm:px-6 lg:px-12 max-w-7xl mx-auto transition-all duration-700 items-center lg:items-start text-center lg:text-left opacity-0 translate-y-10 scale-95 pointer-events-none invisible"
+          className="absolute inset-0 z-20 flex flex-col justify-center px-4 sm:px-6 lg:px-12 max-w-7xl mx-auto transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] items-center lg:items-start text-center lg:text-left opacity-0 translate-y-6 pointer-events-none invisible"
         >
           <div className="w-full max-w-xl lg:max-w-[50vw] xl:max-w-[48vw] flex flex-col items-center lg:items-start">
-            <span className="text-[11px] font-mono uppercase tracking-widest text-[#A855F7] font-bold mb-3 block">
-              ENGINEERED FOR GROWTH
+            <span className="text-xs font-mono text-[#A78BFA] mb-3 block">
+              Engineered for growth
             </span>
-            <h2 className="text-2xl sm:text-4xl md:text-5xl lg:text-[3.65rem] font-bold tracking-tight text-[var(--text-primary)] leading-[1.12] text-balance">
-              We build High-converting websites with digital growth solutions
+            <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-[3.5rem] font-semibold tracking-tight text-[var(--text-primary)] leading-[1.1] text-balance">
+              We build high-converting websites with digital growth solutions
             </h2>
 
-            {/* Strict Monochrome CTAs */}
-            <div className="mt-8 sm:mt-10 flex flex-col sm:flex-row items-center gap-3.5 w-full sm:w-auto">
-              <Link
-                href="/portfolio"
-                className="btn-primary w-full sm:w-auto cursor-pointer font-mono text-xs text-center"
-              >
-                <span>View Portfolio</span>
-                <ArrowUpRight className="w-4 h-4 inline ml-1" />
+            {/* Primary & Secondary CTAs */}
+            <div className="mt-8 flex flex-col sm:flex-row items-center gap-3 w-full sm:w-auto">
+              <Link href="/portfolio" className="btn-primary w-full sm:w-auto">
+                <span>View portfolio</span>
+                <ArrowUpRight strokeWidth={1.5} className="w-4 h-4" />
               </Link>
-              <Link
-                href="/solutions"
-                className="btn-secondary w-full sm:w-auto cursor-pointer font-mono text-xs text-center"
-              >
-                <span>Explore Solutions</span>
+              <Link href="/solutions" className="btn-secondary w-full sm:w-auto">
+                <span>Explore solutions</span>
               </Link>
             </div>
           </div>
@@ -265,33 +248,33 @@ export default function ScrollytellingHero() {
         {/* ========================================================================= */}
         <div
           ref={phase2Ref}
-          className="absolute inset-0 z-20 flex flex-col justify-center px-4 sm:px-6 lg:px-12 max-w-7xl mx-auto transition-all duration-700 items-center lg:items-start text-center lg:text-left opacity-0 translate-y-10 scale-95 pointer-events-none invisible"
+          className="absolute inset-0 z-20 flex flex-col justify-center px-4 sm:px-6 lg:px-12 max-w-7xl mx-auto transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] items-center lg:items-start text-center lg:text-left opacity-0 translate-y-6 pointer-events-none invisible"
         >
-          <div className="w-full max-w-xl lg:max-w-[50vw] xl:max-w-[48vw] p-6 sm:p-10 bg-[#0a0a0a]/90 backdrop-blur-md border border-[var(--border)] shadow-2xl rounded-sm">
-            <span className="text-[11px] font-mono uppercase tracking-widest text-[#7C3AED] font-bold mb-2.5 block">
-              BUILT AROUND YOU
+          <div className="w-full max-w-xl lg:max-w-[50vw] xl:max-w-[48vw] p-6 sm:p-8 bg-[#0B0D12]/92 backdrop-blur-md border border-[var(--border)] rounded-2xl">
+            <span className="text-xs font-mono text-[#A78BFA] mb-2 block">
+              Built around you
             </span>
-            <h3 className="text-xl sm:text-3xl md:text-4xl font-bold text-[var(--text-primary)] tracking-tight leading-[1.15]">
+            <h3 className="text-2xl sm:text-3xl md:text-4xl font-semibold text-[var(--text-primary)] tracking-tight leading-[1.15]">
               Built for you. <br />
               Owned by you. <br />
-              <span className="text-brand-gradient">Supported by us.</span>
+              <span className="text-[#C4B5FD]">Supported by us.</span>
             </h3>
-            <p className="mt-3.5 text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
+            <p className="mt-4 text-sm text-[var(--text-secondary)] leading-relaxed">
               We build your digital presence without unnecessary lock-in. You retain ownership of your website and digital assets, while our subscription option keeps your website maintained, updated and backed up.
             </p>
 
-            <div className="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-left">
-              <div className="p-3 bg-[var(--border-subtle)] border border-[var(--border)] hover:border-[#7C3AED]/50 transition-colors">
-                <div className="text-[var(--text-primary)] font-mono text-sm font-bold">100%</div>
-                <div className="text-[11px] text-[var(--text-secondary)] mt-0.5 font-medium">Client Ownership</div>
+            <div className="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-3 text-left">
+              <div className="p-3.5 rounded-lg bg-[#111318] border border-[var(--border)]">
+                <div className="text-[var(--text-primary)] font-mono text-sm font-medium tabular-nums">100%</div>
+                <div className="text-xs text-[var(--text-secondary)] mt-1">Client ownership</div>
               </div>
-              <div className="p-3 bg-[var(--border-subtle)] border border-[var(--border)] hover:border-[#7C3AED]/50 transition-colors">
-                <div className="text-[#00D084] font-mono text-sm font-bold">ONGOING</div>
-                <div className="text-[11px] text-[var(--text-secondary)] mt-0.5 font-medium">Maintenance &amp; Updates</div>
+              <div className="p-3.5 rounded-lg bg-[#111318] border border-[var(--border)]">
+                <div className="text-[#4CC38A] font-mono text-sm font-medium">Ongoing</div>
+                <div className="text-xs text-[var(--text-secondary)] mt-1">Maintenance &amp; updates</div>
               </div>
-              <div className="p-3 bg-[var(--border-subtle)] border border-[var(--border)] hover:border-[#7C3AED]/50 transition-colors">
-                <div className="text-[#7C3AED] font-mono text-sm font-bold">YOUR CHOICE</div>
-                <div className="text-[11px] text-[var(--text-secondary)] mt-0.5 font-medium">Subscription or One-Time</div>
+              <div className="p-3.5 rounded-lg bg-[#111318] border border-[var(--border)]">
+                <div className="text-[#A78BFA] font-mono text-sm font-medium">Your choice</div>
+                <div className="text-xs text-[var(--text-secondary)] mt-1">Subscription or one-time</div>
               </div>
             </div>
           </div>
@@ -302,43 +285,41 @@ export default function ScrollytellingHero() {
         {/* ========================================================================= */}
         <div
           ref={phase3Ref}
-          className="absolute inset-0 z-20 flex flex-col justify-center px-4 sm:px-6 lg:px-12 max-w-7xl mx-auto transition-all duration-700 items-center lg:items-start text-center lg:text-left opacity-0 translate-y-10 scale-95 pointer-events-none invisible"
+          className="absolute inset-0 z-20 flex flex-col justify-center px-4 sm:px-6 lg:px-12 max-w-7xl mx-auto transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] items-center lg:items-start text-center lg:text-left opacity-0 translate-y-6 pointer-events-none invisible"
         >
-          <div className="w-full max-w-xl lg:max-w-[50vw] xl:max-w-[48vw] p-6 sm:p-10 bg-[#0a0a0a]/90 backdrop-blur-md border border-[var(--border)] shadow-2xl rounded-sm">
-            <span className="text-[11px] font-mono uppercase tracking-widest text-[#7C3AED] font-bold mb-2.5 block">
-              READY WHEN YOU ARE
+          <div className="w-full max-w-xl lg:max-w-[50vw] xl:max-w-[48vw] p-6 sm:p-8 bg-[#0B0D12]/92 backdrop-blur-md border border-[var(--border)] rounded-2xl">
+            <span className="text-xs font-mono text-[#A78BFA] mb-2 block">
+              Ready when you are
             </span>
-            <h3 className="text-xl sm:text-3xl md:text-4xl font-bold text-[var(--text-primary)] tracking-tight leading-snug">
+            <h3 className="text-2xl sm:text-3xl md:text-4xl font-semibold text-[var(--text-primary)] tracking-tight leading-snug">
               From idea to execution. <br />
-              <span className="text-brand-gradient">Built to move your business forward.</span>
+              <span className="text-[#C4B5FD]">Built to move your business forward.</span>
             </h3>
-            <p className="mt-3 text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
+            <p className="mt-3 text-sm text-[var(--text-secondary)] leading-relaxed">
               Websites, AI Search &amp; SEO, social growth, video editing and digital solutions &mdash; built around what your business actually needs.
             </p>
             <div className="mt-6 flex items-center justify-center lg:justify-start">
-              <Link
-                href="/contact?action=quote"
-                className="btn-primary font-mono text-xs cursor-pointer shadow-lg"
-              >
-                <span>GET STARTED ↗</span>
+              <Link href="/contact?action=quote" className="btn-primary">
+                <span>Get started</span>
+                <ArrowUpRight strokeWidth={1.5} className="w-4 h-4" />
               </Link>
             </div>
           </div>
         </div>
 
-        {/* Persistent Hero UI Overlay: Single Static SCROLL TO EXPLORE Indicator */}
+        {/* Persistent Hero UI Overlay */}
         <ScrollToExplore innerRef={scrollCueRef} />
 
         {/* Bottom Pinned Hairline Trust Bar */}
-        <div className="absolute bottom-6 left-0 right-0 z-20 px-4 pointer-events-none hidden md:block">
-          <div className="max-w-7xl mx-auto flex items-center justify-between py-2 px-6 bg-[#0a0a0a]/80 backdrop-blur-md border border-[var(--border)] text-xs text-[var(--text-secondary)] font-mono">
-            <div>3–7 Day Express Staging</div>
-            <div className="text-zinc-600">/</div>
-            <div>100% Asset Ownership</div>
-            <div className="text-zinc-600">/</div>
-            <div>Written Documentation</div>
-            <div className="text-zinc-600">/</div>
-            <div>30 Days Post-Launch QA</div>
+        <div className="absolute bottom-6 left-0 right-0 z-20 px-4 sm:px-6 lg:px-8 pointer-events-none hidden md:block">
+          <div className="max-w-7xl mx-auto flex items-center justify-between py-2.5 px-6 rounded-xl bg-[#0B0D12]/85 backdrop-blur-md border border-[var(--border)] text-xs text-[var(--text-secondary)] font-mono">
+            <div>3–7 day express staging</div>
+            <div className="text-white/15">/</div>
+            <div>100% asset ownership</div>
+            <div className="text-white/15">/</div>
+            <div>Written documentation</div>
+            <div className="text-white/15">/</div>
+            <div>30 days post-launch QA</div>
           </div>
         </div>
       </div>

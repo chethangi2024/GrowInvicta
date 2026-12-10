@@ -12,7 +12,6 @@ import {
   Calendar,
   FileText,
   Clock,
-  Sparkles,
   CheckCircle2,
 } from "lucide-react";
 import QuoteForm from "@/components/contact/QuoteForm";
@@ -104,7 +103,7 @@ function ContactContent({ settings }: ContactPageClientProps) {
   }, [actionParam]);
 
   return (
-    <div className="pt-28 sm:pt-32 lg:pt-36 pb-20 sm:pb-24 lg:pb-28 bg-[var(--page-bg)] text-[var(--text-primary)]">
+    <div className="pt-28 sm:pt-32 lg:pt-36 pb-20 sm:pb-24 lg:pb-28 bg-[#07080A]/80 text-[var(--text-primary)]">
       {/* Structured Data Scripts */}
       <script
         type="application/ld+json"
@@ -151,10 +150,10 @@ function ContactContent({ settings }: ContactPageClientProps) {
             <div className="lg:col-span-7 flex flex-col">
               <div
                 onClick={() => setActiveTab("quote")}
-                className={`p-7 sm:p-9 border rounded-[2px] transition-all cursor-pointer flex-1 flex flex-col justify-between ${
+                className={`p-7 sm:p-8 border rounded-xl transition-[background-color,border-color] duration-150 cursor-pointer flex-1 flex flex-col justify-between ${
                   activeTab === "quote"
-                    ? "bg-[#111318] border-[#7C3AED] shadow-[0_0_30px_rgba(124,58,237,0.18)] ring-1 ring-[#7C3AED]/40"
-                    : "bg-[#0a0a0a] border-[var(--border)] hover:border-[var(--border-hover)]"
+                    ? "bg-[#141720] border-[#7C3AED]/60"
+                    : "bg-[#111318] border-[var(--border)] hover:border-[var(--border-hover)]"
                 }`}
               >
                 <div>
@@ -170,8 +169,8 @@ function ContactContent({ settings }: ContactPageClientProps) {
                     </span>
                   </div>
 
-                  <h3 className="text-2xl sm:text-3xl font-bold text-[var(--text-primary)] mb-3 tracking-tight">
-                    GET A QUOTE ↗
+                  <h3 className="text-2xl sm:text-3xl font-semibold text-[var(--text-primary)] mb-3 tracking-tight">
+                    Get a quote
                   </h3>
 
                   <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed mb-6">
@@ -179,9 +178,9 @@ function ContactContent({ settings }: ContactPageClientProps) {
                   </p>
                 </div>
 
-                <div className="pt-4 border-t border-[var(--border-subtle)] flex items-center justify-between">
+                <div className="pt-4 border-t border-[var(--border-subtle)] flex flex-wrap items-center justify-between gap-3">
                   <span className="text-xs font-mono text-[var(--text-muted)]">
-                    Takes ~2 minutes • Upfront review
+                    Takes ~2 minutes · Upfront review
                   </span>
                   <button
                     type="button"
@@ -191,9 +190,9 @@ function ContactContent({ settings }: ContactPageClientProps) {
                       const el = document.getElementById("quote-engine-form");
                       el?.scrollIntoView({ behavior: "smooth" });
                     }}
-                    className="btn-primary text-xs font-mono py-2 px-4 shadow-md inline-flex items-center gap-1.5"
+                    className="btn-primary whitespace-nowrap shrink-0"
                   >
-                    <span>{activeTab === "quote" ? "Filling Below ↓" : "Select Path 1"}</span>
+                    <span>{activeTab === "quote" ? "Filling below" : "Select path 1"}</span>
                   </button>
                 </div>
               </div>
@@ -202,42 +201,42 @@ function ContactContent({ settings }: ContactPageClientProps) {
             {/* PATH 2: BOOK A CALL (Secondary Conversion via Cal.com) */}
             <div className="lg:col-span-5 flex flex-col">
               <div
-                className="p-7 sm:p-9 border border-[var(--border)] bg-[#0a0a0a] hover:border-amber-400/40 transition-all rounded-[2px] flex-1 flex flex-col justify-between"
+                className="p-7 sm:p-8 border border-[var(--border)] bg-[#111318] hover:border-[var(--border-hover)] transition-colors duration-150 rounded-xl flex-1 flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between gap-3 mb-4">
                     <div className="flex items-center gap-2">
-                      <Calendar className="w-4 h-4 text-amber-400" />
-                      <span className="text-[10px] font-mono uppercase tracking-widest text-amber-400 font-bold">
-                        PATH 02 • DIRECT CALENDAR
+                      <Calendar strokeWidth={1.5} className="w-4 h-4 text-[var(--text-muted)]" />
+                      <span className="text-xs font-mono text-[var(--text-secondary)]">
+                        Path 02 · Direct calendar
                       </span>
                     </div>
-                    <span className="px-2 py-0.5 text-[10px] font-mono text-[var(--text-muted)] border border-[var(--border)]">
-                      30 MINS
+                    <span className="px-2 py-0.5 rounded-md text-xs font-mono text-[var(--text-muted)] border border-[var(--border)]">
+                      30 mins
                     </span>
                   </div>
 
-                  <h3 className="text-2xl sm:text-3xl font-bold text-[var(--text-primary)] mb-3 tracking-tight">
-                    PREFER TO TALK FIRST?
+                  <h3 className="text-2xl sm:text-3xl font-semibold text-[var(--text-primary)] mb-3 tracking-tight">
+                    Prefer to talk first?
                   </h3>
 
-                  <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed mb-6">
+                  <p className="text-sm text-[var(--text-secondary)] leading-relaxed mb-6">
                     Book a 30-minute discovery call at a time that works for you. Direct technical alignment with Chethan N.
                   </p>
                 </div>
 
                 <div className="pt-4 border-t border-[var(--border-subtle)] flex flex-col sm:flex-row items-center justify-between gap-3">
                   <span className="text-xs font-mono text-[var(--text-muted)]">
-                    Opens Cal.com Directly
+                    Opens Cal.com directly
                   </span>
                   <a
                     href={CAL_DIRECT_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn-secondary w-full sm:w-auto text-xs font-mono py-2 px-4 inline-flex items-center justify-center gap-1.5"
+                    className="btn-secondary w-full sm:w-auto"
                   >
-                    <span>BOOK A CALL ↗</span>
-                    <ArrowUpRight className="w-3.5 h-3.5" />
+                    <span>Book a call</span>
+                    <ArrowUpRight strokeWidth={1.5} className="w-4 h-4" />
                   </a>
                 </div>
               </div>

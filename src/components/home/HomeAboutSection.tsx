@@ -7,23 +7,23 @@ export default function HomeAboutSection() {
   const highlights = [
     {
       icon: Zap,
-      title: "Direct Engineering",
+      title: "Direct engineering",
       desc: "Work directly with the engineer building your site—zero account managers or handoffs.",
     },
     {
       icon: ShieldCheck,
-      title: "3–7 Day Staging",
+      title: "3–7 day staging",
       desc: "Review interactive, working web builds in days rather than waiting weeks for mockups.",
     },
     {
       icon: KeyRound,
-      title: "100% Ownership",
+      title: "100% ownership",
       desc: "Zero hosting markup, complete Git repos, and full root admin credentials transferred on Day 10.",
     },
   ];
 
   return (
-    <section className="spatial-section py-20 sm:py-24 lg:py-28 bg-[var(--page-bg)] border-t border-[var(--border)]">
+    <section className="spatial-section py-20 lg:py-24 bg-[#07080A]/80 border-t border-[var(--border)]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           {/* Left Column: Principal Profile Card */}
@@ -34,11 +34,11 @@ export default function HomeAboutSection() {
           {/* Right Column: About Details & Copy */}
           <div className="lg:col-span-7 space-y-6 gsap-reveal-header">
             <div>
-              <span className="text-[11px] font-mono uppercase tracking-widest text-[#7C3AED] font-semibold block mb-2">
-                ABOUT GROW INVICTA &amp; LEAD ENGINEER
+              <span className="text-xs font-mono text-[#A78BFA] block mb-2">
+                About Grow Invicta &amp; lead engineer
               </span>
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[var(--text-primary)] leading-tight">
-                Direct web engineering. Zero agency middlemen.
+              <h2 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-semibold tracking-tight text-[var(--text-primary)] leading-[1.12]">
+                Direct web engineering. Zero agency middlemen
               </h2>
             </div>
 
@@ -51,22 +51,22 @@ export default function HomeAboutSection() {
               </p>
             </div>
 
-            {/* Simple 3 Highlight Badges */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+            {/* 3 Highlight Cards */}
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
               {highlights.map((item, idx) => {
                 const Icon = item.icon;
                 return (
                   <div
                     key={idx}
-                    className="p-3.5 rounded-[2px] bg-[var(--border-subtle)] border border-[var(--border-subtle)]"
+                    className="p-4 rounded-xl bg-[#111318] border border-[var(--border)]"
                   >
-                    <div className="flex items-center gap-2 mb-1.5">
-                      <Icon className="w-3.5 h-3.5 text-[#7C3AED]" />
-                      <span className="font-mono text-xs font-bold text-[var(--text-primary)]">
+                    <div className="flex items-center gap-2 mb-2">
+                      <Icon strokeWidth={1.5} className="w-4 h-4 text-[var(--text-muted)] shrink-0" />
+                      <span className="text-sm font-medium text-[var(--text-primary)]">
                         {item.title}
                       </span>
                     </div>
-                    <p className="text-[11px] text-[var(--text-secondary)] leading-relaxed">
+                    <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
                       {item.desc}
                     </p>
                   </div>
@@ -75,14 +75,14 @@ export default function HomeAboutSection() {
             </div>
 
             {/* CTAs */}
-            <div className="pt-3 flex flex-wrap items-center gap-4">
+            <div className="pt-2 flex flex-wrap items-center gap-3">
               <Link href="/about" className="btn-primary">
-                <span>Learn More About Us</span>
-                <ArrowUpRight className="w-4 h-4" />
+                <span>Learn more about us</span>
+                <ArrowUpRight strokeWidth={1.5} className="w-4 h-4" />
               </Link>
               <Link href="/contact" className="btn-secondary">
-                <span>Book a Discovery Call</span>
-                <ArrowUpRight className="w-4 h-4" />
+                <span>Book a discovery call</span>
+                <ArrowUpRight strokeWidth={1.5} className="w-4 h-4" />
               </Link>
             </div>
           </div>

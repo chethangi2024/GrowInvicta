@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { ArrowUpRight, Check, Sparkles, AlertCircle } from "lucide-react";
+import { ArrowUpRight, Check, AlertCircle } from "lucide-react";
 import BorderGlow from "@/components/ui/BorderGlow";
 
 export interface QuoteFormProps {
@@ -470,9 +470,8 @@ export default function QuoteForm({ initialService, initialPlan, initialAnimatio
             {/* DYNAMIC CONDITIONAL FIELDS */}
             {(formData.service === "custom-coded" || formData.service === "wordpress") && (
               <div className="mb-4 p-4 bg-[#111318] border border-[var(--border)] space-y-4">
-                <div className="flex items-center gap-2 text-[11px] font-mono text-[#7C3AED] font-bold uppercase">
-                  <Sparkles className="w-3.5 h-3.5 text-[#7C3AED]" />
-                  <span>Website Package Customization</span>
+                <div className="flex items-center gap-2 text-xs font-mono text-[#A78BFA]">
+                  <span>Website package customization</span>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -558,7 +557,7 @@ export default function QuoteForm({ initialService, initialPlan, initialAnimatio
                         onClick={() => setDynamicDetails({ ...dynamicDetails, hostingPreference: "client-provided" })}
                         className={`p-3.5 text-left border rounded-[2px] transition-all flex items-start gap-3 ${
                           dynamicDetails.hostingPreference === "client-provided"
-                            ? "bg-[#00D084]/10 border-[#00D084] shadow-[0_0_12px_rgba(0,208,132,0.15)]"
+                            ? "bg-[#4CC38A]/10 border-[#4CC38A]/60"
                             : "bg-[var(--section-bg)] border-[var(--border)] hover:border-[var(--border-hover)]"
                         }`}
                       >
@@ -594,7 +593,7 @@ export default function QuoteForm({ initialService, initialPlan, initialAnimatio
                         onClick={() => setDynamicDetails({ ...dynamicDetails, hostingPreference: "grow-invicta" })}
                         className={`p-3.5 text-left border rounded-[2px] transition-all flex items-start gap-3 ${
                           dynamicDetails.hostingPreference === "grow-invicta"
-                            ? "bg-[#7C3AED]/15 border-[#7C3AED] shadow-[0_0_12px_rgba(124,58,237,0.2)]"
+                            ? "bg-[#7C3AED]/12 border-[#7C3AED]/60"
                             : "bg-[var(--section-bg)] border-[var(--border)] hover:border-[var(--border-hover)]"
                         }`}
                       >
@@ -844,7 +843,7 @@ export default function QuoteForm({ initialService, initialPlan, initialAnimatio
                 </>
               ) : (
                 <>
-                  <span>GET A QUOTE ↗</span>
+                  <span>Get a quote</span>
                 </>
               )}
             </button>

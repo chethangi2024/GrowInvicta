@@ -5,15 +5,15 @@ import { SOLUTIONS } from "@/lib/constants";
 
 export default function SolutionsEditorialIndex() {
   return (
-    <section id="solutions" className="spatial-section py-20 sm:py-24 lg:py-28 bg-[var(--page-bg)] border-t border-[var(--border)]">
+    <section id="solutions" className="spatial-section py-20 lg:py-24 bg-[#07080A]/85 border-t border-[var(--border)]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-14 sm:mb-16 gap-8 gsap-reveal-header">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-12 gap-6 gsap-reveal-header">
           <div className="max-w-2xl">
-            <span className="text-[11px] font-mono uppercase tracking-widest text-[var(--text-muted)] block mb-2">
-              CAPABILITIES
+            <span className="text-xs font-mono text-[var(--text-muted)] block mb-2">
+              Capabilities
             </span>
-            <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[var(--text-primary)] leading-tight">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-[var(--text-primary)] leading-tight">
               Build. Launch. Grow.
             </h2>
             <p className="mt-4 text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed">
@@ -23,23 +23,23 @@ export default function SolutionsEditorialIndex() {
 
           <Link
             href="/solutions"
-            className="btn-secondary self-start lg:self-auto"
+            className="btn-secondary self-start lg:self-auto shrink-0"
           >
-            <span>Full Solutions Index</span>
-            <ArrowUpRight className="w-4 h-4" />
+            <span>Full solutions index</span>
+            <ArrowUpRight strokeWidth={1.5} className="w-4 h-4" />
           </Link>
         </div>
 
         {/* Editorial Service Index */}
-        <div className="border-t border-[var(--border)] divide-y divide-white/[0.1] gsap-stagger-container">
+        <div className="border-t border-[var(--border)] divide-y divide-white/[0.08] gsap-stagger-container">
           {SOLUTIONS.map((sol) => (
             <div
               key={sol.id}
-              className="py-10 sm:py-12 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start hover:bg-white/[0.015] transition-colors group px-2 sm:px-4 gsap-stagger-item"
+              className="py-7 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start hover:bg-white/[0.02] transition-colors duration-150 group px-3 sm:px-4 rounded-lg gsap-stagger-item"
             >
               {/* Badge */}
-              <div className="lg:col-span-2 flex items-center lg:items-start">
-                <span className="badge-brand w-fit text-[10px]">
+              <div className="lg:col-span-2 flex items-center lg:items-start pt-0.5">
+                <span className="badge-brand w-fit">
                   {sol.badge}
                 </span>
               </div>
@@ -47,38 +47,38 @@ export default function SolutionsEditorialIndex() {
               {/* Title & Subtitle */}
               <div className="lg:col-span-4">
                 <Link href={`/solutions/${sol.slug}`}>
-                  <h3 className="text-2xl sm:text-3xl font-bold text-[var(--text-primary)] group-hover:text-[var(--text-secondary)] transition-colors tracking-tight">
+                  <h3 className="text-xl sm:text-2xl font-semibold text-[var(--text-primary)] group-hover:text-white transition-colors tracking-tight">
                     {sol.title}
                   </h3>
                 </Link>
-                <p className="text-xs font-mono text-[var(--text-muted)] mt-1 uppercase tracking-wider">
+                <p className="text-xs font-mono text-[var(--text-muted)] mt-1.5">
                   {sol.subtitle}
                 </p>
               </div>
 
               {/* Description & Deliverables */}
               <div className="lg:col-span-4">
-                <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed mb-4">
+                <p className="text-sm text-[var(--text-secondary)] leading-relaxed mb-3">
                   {sol.shortDesc}
                 </p>
-                <div className="space-y-1 text-xs text-[var(--text-muted)] font-mono">
+                <div className="space-y-1.5 text-xs text-[var(--text-muted)] font-mono">
                   {sol.deliverables.slice(0, 2).map((d, dIdx) => (
-                    <div key={dIdx} className="flex items-center gap-2">
-                      <span>&mdash;</span>
-                      <span className="line-clamp-1">{d}</span>
+                    <div key={dIdx} className="flex items-start gap-2">
+                      <span className="shrink-0">&mdash;</span>
+                      <span>{d}</span>
                     </div>
                   ))}
                 </div>
               </div>
 
               {/* Action Link */}
-              <div className="lg:col-span-2 flex lg:justify-end items-center pt-2 lg:pt-0">
+              <div className="lg:col-span-2 flex lg:justify-end items-center pt-1 lg:pt-0.5">
                 <Link
                   href={`/solutions/${sol.slug}`}
-                  className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold uppercase tracking-wider text-[var(--text-secondary)] group-hover:text-[var(--text-primary)] transition-colors"
+                  className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--text-secondary)] group-hover:text-[var(--text-primary)] transition-colors"
                 >
-                  <span>View Details</span>
-                  <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                  <span>View details</span>
+                  <ArrowUpRight strokeWidth={1.5} className="w-4 h-4" />
                 </Link>
               </div>
             </div>

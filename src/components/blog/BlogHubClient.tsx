@@ -65,7 +65,7 @@ export function BlogHubClient({ initialArticles }: { initialArticles: BlogArticl
   };
 
   return (
-    <div className="pt-28 sm:pt-32 lg:pt-36 pb-20 sm:pb-24 lg:pb-28 bg-[var(--page-bg)] text-[var(--text-primary)]">
+    <div className="pt-28 sm:pt-32 lg:pt-36 pb-20 sm:pb-24 lg:pb-28 bg-[#07080A]/85 text-[var(--text-primary)]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="max-w-3xl mb-14 sm:mb-16 gsap-reveal-header">
@@ -85,7 +85,7 @@ export function BlogHubClient({ initialArticles }: { initialArticles: BlogArticl
           <div className="mb-16 gsap-reveal-card">
             <Link
               href={`/${featured.slug}`}
-              className="border border-[var(--border)] bg-[var(--section-bg)] block hover:border-[var(--border-hover)] transition-colors overflow-hidden"
+              className="border border-[var(--border)] bg-[#111318] rounded-xl block hover:border-[var(--border-hover)] transition-colors overflow-hidden"
             >
               {/* Featured Image */}
               {featured.featuredImage && (
@@ -144,10 +144,10 @@ export function BlogHubClient({ initialArticles }: { initialArticles: BlogArticl
             <button
               key={cat.id}
               onClick={() => handleCategoryChange(cat.id)}
-              className={`px-4 py-2 text-xs font-mono uppercase tracking-wider transition-colors whitespace-nowrap ${
+              className={`px-4 py-2 text-xs font-medium rounded-lg transition-colors whitespace-nowrap ${
                 selectedCategory === cat.id
-                  ? "bg-white text-black font-bold"
-                  : "bg-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)] border border-[var(--border)]"
+                  ? "bg-[#F3F4F6] text-[#090A0D]"
+                  : "bg-[#111318] text-[var(--text-secondary)] hover:text-[var(--text-primary)] border border-[var(--border)] hover:border-[var(--border-hover)]"
               }`}
             >
               {cat.label}
@@ -163,7 +163,7 @@ export function BlogHubClient({ initialArticles }: { initialArticles: BlogArticl
                 <Link
                   key={art.slug}
                   href={`/${art.slug}`}
-                  className="border border-[var(--border)] bg-[var(--section-bg)] flex flex-col justify-between hover:border-[var(--border-hover)] transition-colors gsap-stagger-item overflow-hidden"
+                  className="border border-[var(--border)] bg-[#111318] rounded-xl flex flex-col justify-between hover:border-[var(--border-hover)] transition-colors gsap-stagger-item overflow-hidden"
                 >
                   {/* Card Featured Image */}
                   {art.featuredImage && (

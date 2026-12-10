@@ -6,19 +6,19 @@ import BorderGlow from "@/components/ui/BorderGlow";
 
 export default function OperationalGuarantees() {
   return (
-    <section className="spatial-section py-20 sm:py-24 lg:py-28 bg-[var(--page-bg)] border-t border-[var(--border)]">
+    <section className="spatial-section py-20 lg:py-24 bg-[#07080A]/80 border-t border-[var(--border)]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Title */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-14 sm:mb-16 gsap-reveal-header">
-          <div className="lg:col-span-4">
-            <span className="text-[11px] font-mono uppercase tracking-widest text-[var(--text-muted)] block mb-2">
-              STANDARDS &amp; COMMITMENTS
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-12 gsap-reveal-header">
+          <div className="lg:col-span-5">
+            <span className="text-xs font-mono text-[var(--text-muted)] block mb-2">
+              Standards &amp; commitments
             </span>
-            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[var(--text-primary)] leading-tight">
-              Four standard operational guarantees.
+            <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-[var(--text-primary)] leading-tight">
+              Four standard operational guarantees
             </h2>
           </div>
-          <div className="lg:col-span-8 lg:pl-8 lg:border-l border-[var(--border)] flex items-center">
+          <div className="lg:col-span-7 lg:pl-8 lg:border-l border-[var(--border)] flex items-center">
             <p className="text-[var(--text-secondary)] text-sm sm:text-base leading-relaxed max-w-2xl">
               We have eliminated traditional agency bureaucracy, hidden retainers, and prolonged delivery cycles. Every project we engineer adheres to four strict, non-negotiable operational commitments.
             </p>
@@ -30,50 +30,47 @@ export default function OperationalGuarantees() {
           {OPERATIONAL_GUARANTEES.map((item) => (
             <BorderGlow
               key={item.number}
-              className="p-8 sm:p-10 flex flex-col justify-between gsap-stagger-item"
-              borderRadius={2}
-              edgeSensitivity={25}
-              glowRadius={30}
-              glowIntensity={1.0}
-              colors={["#7C3AED", "#FF6A00"]}
+              className="p-6 flex flex-col justify-between gsap-stagger-item"
             >
               <div>
-                <div className="font-mono text-3xl sm:text-4xl font-bold text-[var(--text-primary)] mb-6 tracking-tighter">
+                <div className="font-mono text-3xl font-medium tabular-nums text-[var(--text-primary)] mb-6 tracking-tight">
                   {item.number}
                 </div>
 
-                <div className="text-[11px] font-mono uppercase tracking-wider text-[var(--text-muted)] font-semibold mb-2">
+                <div className="text-xs font-mono text-[var(--text-muted)] mb-2">
                   {item.tagline}
                 </div>
 
-                <h3 className="text-xl font-bold text-[var(--text-primary)] mb-4 tracking-tight leading-snug">
+                <h3 className="text-lg font-semibold text-[var(--text-primary)] mb-2.5 tracking-tight leading-snug">
                   {item.title}
                 </h3>
 
-                <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
+                <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
                   {item.desc}
                 </p>
               </div>
 
-              <div className="mt-10 pt-4 border-t border-[var(--border)] flex items-center justify-between text-[11px] font-mono text-[var(--text-muted)]">
-                <span>Standard Inclusion</span>
-                <span className="text-[var(--text-primary)]">&bull;</span>
+              <div className="mt-6 pt-4 border-t border-[var(--border)] flex items-center justify-between text-xs font-mono text-[var(--text-muted)]">
+                <span>Standard inclusion</span>
+                <span className="w-1.5 h-1.5 rounded-full bg-[#7C3AED]" />
               </div>
             </BorderGlow>
           ))}
         </div>
 
         {/* Milestone Target Summary */}
-        <div className="mt-12 p-6 neo-card-interactive flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="text-xs sm:text-sm text-[var(--text-secondary)] font-mono text-center sm:text-left">
-            <span className="text-[var(--text-primary)] font-bold">Target Handover: Day 10</span> — Full Git repository, Super Admin credentials, $0 markup hosting &amp; written guides.
+        <div className="mt-6 p-6 neo-card-interactive flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div className="text-sm text-[var(--text-secondary)]">
+            <span className="text-[var(--text-primary)] font-medium font-mono">Target handover: Day 10</span>
+            <span className="mx-2 text-white/20">&mdash;</span>
+            Full Git repository, Super Admin credentials, $0 markup hosting &amp; written guides.
           </div>
           <Link
             href="/about"
-            className="text-xs font-mono font-semibold uppercase tracking-wider text-[var(--text-primary)] hover:text-purple-400 transition-colors flex items-center gap-1.5 whitespace-nowrap"
+            className="text-sm font-medium text-[var(--text-primary)] hover:text-[#C4B5FD] transition-colors inline-flex items-center gap-1.5 whitespace-nowrap shrink-0"
           >
-            <span>Read Our Commitments</span>
-            <ArrowUpRight className="w-3.5 h-3.5" />
+            <span>Read our commitments</span>
+            <ArrowUpRight strokeWidth={1.5} className="w-4 h-4" />
           </Link>
         </div>
       </div>

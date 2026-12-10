@@ -9,7 +9,7 @@ import {
   Globe,
   Award,
   Layers,
-  Sparkles,
+  Palette,
   ArrowUpRight,
   ShieldCheck,
   CheckCircle2,
@@ -74,12 +74,12 @@ function PortfolioContent({ testimonials }: { testimonials?: any[] }) {
       id: "designs" as PortfolioTab,
       label: "Design & Creatives",
       count: creativeCount,
-      icon: Sparkles,
+      icon: Palette,
     },
   ];
 
   return (
-    <div className="pt-28 sm:pt-32 lg:pt-36 pb-20 sm:pb-24 lg:pb-28 bg-[var(--page-bg)] text-[var(--text-primary)] min-h-screen">
+    <div className="pt-28 sm:pt-32 lg:pt-36 pb-20 sm:pb-24 lg:pb-28 bg-[#07080A]/80 text-[var(--text-primary)] min-h-screen">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Portfolio Header */}
         <div className="max-w-4xl mb-12 sm:mb-14 gsap-reveal-header">
@@ -110,19 +110,19 @@ function PortfolioContent({ testimonials }: { testimonials?: any[] }) {
               <button
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id)}
-                className={`px-4 sm:px-5 py-2.5 text-xs font-mono uppercase tracking-wider transition-all duration-200 cursor-pointer flex items-center gap-2 whitespace-nowrap rounded-[2px] ${
+                className={`px-4 sm:px-5 py-2.5 text-xs font-medium transition-colors duration-150 cursor-pointer flex items-center gap-2 whitespace-nowrap rounded-lg ${
                   isActive
-                    ? "bg-white text-black font-bold shadow-md"
-                    : "bg-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)] border border-[var(--border)] hover:bg-white/[0.03]"
+                    ? "bg-[#F3F4F6] text-[#090A0D]"
+                    : "bg-[#111318] text-[var(--text-secondary)] hover:text-[var(--text-primary)] border border-[var(--border)] hover:border-[var(--border-hover)]"
                 }`}
               >
-                <Icon className={`w-3.5 h-3.5 ${isActive ? "text-black" : "text-[#7C3AED]"}`} />
+                <Icon strokeWidth={1.5} className={`w-4 h-4 ${isActive ? "text-[#090A0D]" : "text-[var(--text-muted)]"}`} />
                 <span>{tab.label}</span>
                 <span
-                  className={`text-[10px] px-1.5 py-0.5 rounded-[2px] font-semibold ${
+                  className={`text-[11px] font-mono tabular-nums px-1.5 py-0.5 rounded ${
                     isActive
-                      ? "bg-black/15 text-black"
-                      : "bg-[var(--border-subtle)] text-[var(--text-muted)] border border-[var(--border-subtle)]"
+                      ? "bg-black/10 text-[#090A0D]"
+                      : "bg-white/[0.05] text-[var(--text-muted)]"
                   }`}
                 >
                   {tab.count}
@@ -241,7 +241,7 @@ function PortfolioContent({ testimonials }: { testimonials?: any[] }) {
                       <span className="text-[11px] font-mono text-[#FF6A00] mb-3 block">
                         {t.projectService}
                       </span>
-                      <p className="text-xs sm:text-sm text-[var(--text-secondary)] italic mb-6 leading-relaxed">
+                      <p className="text-sm text-[var(--text-secondary)] mb-6 leading-relaxed">
                         &ldquo;{t.quote}&rdquo;
                       </p>
                     </div>
@@ -348,7 +348,7 @@ function PortfolioContent({ testimonials }: { testimonials?: any[] }) {
                         alt={brand.name}
                         width={130}
                         height={46}
-                        className="max-h-full w-auto max-w-full object-contain filter brightness-100 contrast-110 drop-shadow-sm transition-transform duration-300 group-hover:scale-105"
+                        className="max-h-full w-auto max-w-full object-contain filter brightness-100 contrast-110"
                       />
                     </div>
                     <div className="w-full">

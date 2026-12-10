@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, Check, Sparkles, Plus, Minus, Info } from "lucide-react";
+import { ArrowUpRight, Check, Plus, Minus, Info } from "lucide-react";
 import BorderGlow from "@/components/ui/BorderGlow";
 import AnimatedButton from "@/components/ui/animated-button";
 import {
@@ -101,7 +101,7 @@ export default function PricingMatrix() {
           <button
             type="button"
             onClick={() => setCurrency("inr")}
-            className={`px-4 py-2 text-xs font-mono font-semibold transition-all rounded-[2px] ${
+            className={`px-4 py-2 text-xs font-mono font-semibold transition-all rounded-lg ${
               currency === "inr"
                 ? "bg-white text-black shadow-sm"
                 : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
@@ -113,7 +113,7 @@ export default function PricingMatrix() {
           <button
             type="button"
             onClick={() => setCurrency("usd")}
-            className={`px-4 py-2 text-xs font-mono font-semibold transition-all rounded-[2px] ${
+            className={`px-4 py-2 text-xs font-mono font-semibold transition-all rounded-lg ${
               currency === "usd"
                 ? "bg-white text-black shadow-sm"
                 : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
@@ -166,7 +166,7 @@ export default function PricingMatrix() {
                   {/* Category & Badge */}
                   <div className="flex items-center justify-between gap-2 mb-6 pb-3.5 border-b border-[var(--border)] font-mono text-[10px]">
                     <span className="text-[var(--text-secondary)] uppercase tracking-wider">{card.category}</span>
-                    <span className="px-2.5 py-0.5 border border-[#7C3AED]/50 text-[var(--text-primary)] bg-[#7C3AED]/15 shadow-[0_0_10px_rgba(124,58,237,0.2)]">
+                    <span className="px-2.5 py-0.5 rounded-md border border-[#7C3AED]/40 text-[#C4B5FD] bg-[#7C3AED]/10">
                       {card.badge}
                     </span>
                   </div>
@@ -181,11 +181,11 @@ export default function PricingMatrix() {
 
                   {/* Interactive Segmented Toggle */}
                   <div className="mb-6">
-                    <div className="grid grid-cols-2 p-1 neo-card-inset rounded-[2px] gap-1">
+                    <div className="grid grid-cols-2 p-1 neo-card-inset rounded-lg gap-1">
                       <button
                         type="button"
                         onClick={() => setCustomCodedMode("subscription")}
-                        className={`py-2 text-xs font-mono font-semibold transition-all rounded-[2px] ${
+                        className={`py-2 text-xs font-mono font-semibold transition-all rounded-lg ${
                           customCodedMode === "subscription"
                             ? "bg-white text-black shadow-sm"
                             : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
@@ -196,7 +196,7 @@ export default function PricingMatrix() {
                       <button
                         type="button"
                         onClick={() => setCustomCodedMode("onetime")}
-                        className={`py-2 text-xs font-mono font-semibold transition-all rounded-[2px] ${
+                        className={`py-2 text-xs font-mono font-semibold transition-all rounded-lg ${
                           customCodedMode === "onetime"
                             ? "bg-white text-black shadow-sm"
                             : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
@@ -208,7 +208,7 @@ export default function PricingMatrix() {
                   </div>
 
                   {/* Price Area */}
-                  <div className="mb-6 p-4 neo-card-inset rounded-[2px] border border-[var(--border-subtle)]">
+                  <div className="mb-6 p-4 neo-card-inset rounded-lg border border-[var(--border-subtle)]">
                     <div className="flex items-baseline gap-2">
                       <span className="text-3xl sm:text-4xl font-mono font-bold text-[var(--text-primary)] tracking-tight">
                         {currency === "inr" ? customCodedPriceInr : customCodedPriceUsd}
@@ -227,15 +227,15 @@ export default function PricingMatrix() {
                     <button
                       type="button"
                       onClick={() => setIsAnimationUpgrade(!isAnimationUpgrade)}
-                      className={`w-full p-3.5 rounded-[2px] text-left transition-all border flex items-center justify-between gap-3 ${
+                      className={`w-full p-3.5 rounded-lg text-left transition-all border flex items-center justify-between gap-3 ${
                         isAnimationUpgrade
-                          ? "bg-[#7C3AED]/15 border-[#7C3AED] shadow-[0_0_15px_rgba(124,58,237,0.25)]"
+                          ? "bg-[#7C3AED]/12 border-[#7C3AED]/60"
                           : "neo-card-inset border-[var(--border-subtle)] hover:border-[var(--border-hover)]"
                       }`}
                     >
                       <div className="flex items-start gap-3 min-w-0">
                         <div
-                          className={`w-4 h-4 rounded-[2px] border shrink-0 mt-0.5 flex items-center justify-center transition-colors ${
+                          className={`w-4 h-4 rounded-lg border shrink-0 mt-0.5 flex items-center justify-center transition-colors ${
                             isAnimationUpgrade
                               ? "bg-[#7C3AED] border-[#7C3AED] text-white"
                               : "border-[var(--border)] bg-[var(--border-subtle)]"
@@ -248,7 +248,7 @@ export default function PricingMatrix() {
                             <span className="text-xs font-bold text-[var(--text-primary)]">
                               Animation Website
                             </span>
-                            <span className="text-[10px] font-mono font-semibold text-[#7C3AED] px-1.5 py-0.2 bg-[#7C3AED]/15 border border-[#7C3AED]/40 rounded-[2px]">
+                            <span className="text-[10px] font-mono font-semibold text-[#7C3AED] px-1.5 py-0.2 bg-[#7C3AED]/15 border border-[#7C3AED]/40 rounded-lg">
                               {currency === "inr" ? "+₹10,000" : "+$299"}
                             </span>
                           </div>
@@ -266,7 +266,7 @@ export default function PricingMatrix() {
                       <span className="text-[10px] font-mono uppercase tracking-wider text-[var(--text-muted)] font-semibold">
                         HOSTING &amp; DOMAIN PREFERENCE
                       </span>
-                      <span className="text-[9px] font-mono uppercase text-[#7C3AED] bg-[#7C3AED]/10 border border-[#7C3AED]/30 px-1.5 py-0.5 rounded-[2px]">
+                      <span className="text-[9px] font-mono uppercase text-[#7C3AED] bg-[#7C3AED]/10 border border-[#7C3AED]/30 px-1.5 py-0.5 rounded-lg">
                         Select Option
                       </span>
                     </div>
@@ -276,9 +276,9 @@ export default function PricingMatrix() {
                       <button
                         type="button"
                         onClick={() => setCustomCodedHosting("client-provided")}
-                        className={`w-full p-3 text-left transition-all rounded-[2px] border flex items-start gap-3 ${
+                        className={`w-full p-3 text-left transition-all rounded-lg border flex items-start gap-3 ${
                           customCodedHosting === "client-provided"
-                            ? "bg-[#00D084]/10 border-[#00D084] shadow-[0_0_12px_rgba(0,208,132,0.15)]"
+                            ? "bg-[#4CC38A]/10 border-[#4CC38A]/60"
                             : "neo-card-inset border-[var(--border-subtle)] hover:border-[var(--border-hover)]"
                         }`}
                         aria-pressed={customCodedHosting === "client-provided"}
@@ -299,7 +299,7 @@ export default function PricingMatrix() {
                             <span className="text-xs font-bold text-[var(--text-primary)]">
                               Option B — I Have My Own Hosting &amp; Domain
                             </span>
-                            <span className="text-[10px] font-mono font-semibold text-[#00D084] px-1.5 py-0.5 bg-[#00D084]/10 border border-[#00D084]/30 rounded-[2px]">
+                            <span className="text-[10px] font-mono font-semibold text-[#00D084] px-1.5 py-0.5 bg-[#00D084]/10 border border-[#00D084]/30 rounded-lg">
                               ₹0 / Client-Hosted
                             </span>
                           </div>
@@ -313,9 +313,9 @@ export default function PricingMatrix() {
                       <button
                         type="button"
                         onClick={() => setCustomCodedHosting("grow-invicta")}
-                        className={`w-full p-3 text-left transition-all rounded-[2px] border flex items-start gap-3 ${
+                        className={`w-full p-3 text-left transition-all rounded-lg border flex items-start gap-3 ${
                           customCodedHosting === "grow-invicta"
-                            ? "bg-[#7C3AED]/15 border-[#7C3AED] shadow-[0_0_12px_rgba(124,58,237,0.2)]"
+                            ? "bg-[#7C3AED]/12 border-[#7C3AED]/60"
                             : "neo-card-inset border-[var(--border-subtle)] hover:border-[var(--border-hover)]"
                         }`}
                         aria-pressed={customCodedHosting === "grow-invicta"}
@@ -336,7 +336,7 @@ export default function PricingMatrix() {
                             <span className="text-xs font-bold text-[var(--text-primary)]">
                               Option A — Hosting &amp; Domain by Grow Invicta
                             </span>
-                            <span className="text-[10px] font-mono font-semibold text-amber-400 px-1.5 py-0.5 bg-amber-400/10 border border-amber-400/30 rounded-[2px]">
+                            <span className="text-[10px] font-mono font-semibold text-amber-400 px-1.5 py-0.5 bg-amber-400/10 border border-amber-400/30 rounded-lg">
                               Config Required
                             </span>
                           </div>
@@ -349,7 +349,7 @@ export default function PricingMatrix() {
                   </div>
 
                   {/* Dynamic Price Breakdown Summary */}
-                  <div className="mb-6 p-3.5 neo-card-inset rounded-[2px] border border-[var(--border)] text-xs font-mono space-y-2">
+                  <div className="mb-6 p-3.5 neo-card-inset rounded-lg border border-[var(--border)] text-xs font-mono space-y-2">
                     <span className="text-[10px] font-mono uppercase tracking-wider text-[var(--text-muted)] block">
                       PRICE BREAKDOWN:
                     </span>
@@ -401,7 +401,7 @@ export default function PricingMatrix() {
                     ))}
                     {isAnimationUpgrade && (
                       <div className="flex items-start gap-2.5 text-xs sm:text-sm leading-relaxed text-[#7C3AED]">
-                        <Sparkles className="w-4 h-4 text-[#7C3AED] shrink-0 mt-0.5" />
+                        <Check strokeWidth={1.75} className="w-4 h-4 text-[#A78BFA] shrink-0 mt-0.5" />
                         <span className="font-semibold text-[var(--text-primary)]">
                           Includes bespoke GSAP scroll-triggers, 3D Canvas / WebGL micro-interactions &amp; fluid page transitions
                         </span>
@@ -424,7 +424,7 @@ export default function PricingMatrix() {
                     size="md"
                     className="w-full font-mono text-xs shadow-md"
                   >
-                    <span>GET A QUOTE ↗</span>
+                    <span>Get a quote</span>
                     <ArrowUpRight className="w-3.5 h-3.5 ml-1" />
                   </AnimatedButton>
                 </div>
@@ -466,11 +466,11 @@ export default function PricingMatrix() {
 
                   {/* Interactive Segmented Toggle */}
                   <div className="mb-6">
-                    <div className="grid grid-cols-2 p-1 neo-card-inset rounded-[2px] gap-1">
+                    <div className="grid grid-cols-2 p-1 neo-card-inset rounded-lg gap-1">
                       <button
                         type="button"
                         onClick={() => setWordpressMode("subscription")}
-                        className={`py-2 text-xs font-mono font-semibold transition-all rounded-[2px] ${
+                        className={`py-2 text-xs font-mono font-semibold transition-all rounded-lg ${
                           wordpressMode === "subscription"
                             ? "bg-white text-black shadow-sm"
                             : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
@@ -481,7 +481,7 @@ export default function PricingMatrix() {
                       <button
                         type="button"
                         onClick={() => setWordpressMode("onetime")}
-                        className={`py-2 text-xs font-mono font-semibold transition-all rounded-[2px] ${
+                        className={`py-2 text-xs font-mono font-semibold transition-all rounded-lg ${
                           wordpressMode === "onetime"
                             ? "bg-white text-black shadow-sm"
                             : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
@@ -493,7 +493,7 @@ export default function PricingMatrix() {
                   </div>
 
                   {/* Price Area */}
-                  <div className="mb-6 p-4 neo-card-inset rounded-[2px]">
+                  <div className="mb-6 p-4 neo-card-inset rounded-lg">
                     <div className="flex items-baseline gap-2">
                       <span className="text-3xl sm:text-4xl font-mono font-bold text-[var(--text-primary)] tracking-tight">
                         {currency === "inr" ? currentPlan.priceInr : currentPlan.priceUsd}
@@ -515,7 +515,7 @@ export default function PricingMatrix() {
                       <span className="text-[10px] font-mono uppercase tracking-wider text-[var(--text-muted)] font-semibold">
                         HOSTING &amp; DOMAIN PREFERENCE
                       </span>
-                      <span className="text-[9px] font-mono uppercase text-[#7C3AED] bg-[#7C3AED]/10 border border-[#7C3AED]/30 px-1.5 py-0.5 rounded-[2px]">
+                      <span className="text-[9px] font-mono uppercase text-[#7C3AED] bg-[#7C3AED]/10 border border-[#7C3AED]/30 px-1.5 py-0.5 rounded-lg">
                         Select Option
                       </span>
                     </div>
@@ -525,9 +525,9 @@ export default function PricingMatrix() {
                       <button
                         type="button"
                         onClick={() => setWordpressHosting("client-provided")}
-                        className={`w-full p-3 text-left transition-all rounded-[2px] border flex items-start gap-3 ${
+                        className={`w-full p-3 text-left transition-all rounded-lg border flex items-start gap-3 ${
                           wordpressHosting === "client-provided"
-                            ? "bg-[#00D084]/10 border-[#00D084] shadow-[0_0_12px_rgba(0,208,132,0.15)]"
+                            ? "bg-[#4CC38A]/10 border-[#4CC38A]/60"
                             : "neo-card-inset border-[var(--border-subtle)] hover:border-[var(--border-hover)]"
                         }`}
                         aria-pressed={wordpressHosting === "client-provided"}
@@ -548,7 +548,7 @@ export default function PricingMatrix() {
                             <span className="text-xs font-bold text-[var(--text-primary)]">
                               Option B — I Have My Own Hosting &amp; Domain
                             </span>
-                            <span className="text-[10px] font-mono font-semibold text-[#00D084] px-1.5 py-0.5 bg-[#00D084]/10 border border-[#00D084]/30 rounded-[2px]">
+                            <span className="text-[10px] font-mono font-semibold text-[#00D084] px-1.5 py-0.5 bg-[#00D084]/10 border border-[#00D084]/30 rounded-lg">
                               ₹0 / Client-Hosted
                             </span>
                           </div>
@@ -562,9 +562,9 @@ export default function PricingMatrix() {
                       <button
                         type="button"
                         onClick={() => setWordpressHosting("grow-invicta")}
-                        className={`w-full p-3 text-left transition-all rounded-[2px] border flex items-start gap-3 ${
+                        className={`w-full p-3 text-left transition-all rounded-lg border flex items-start gap-3 ${
                           wordpressHosting === "grow-invicta"
-                            ? "bg-[#7C3AED]/15 border-[#7C3AED] shadow-[0_0_12px_rgba(124,58,237,0.2)]"
+                            ? "bg-[#7C3AED]/12 border-[#7C3AED]/60"
                             : "neo-card-inset border-[var(--border-subtle)] hover:border-[var(--border-hover)]"
                         }`}
                         aria-pressed={wordpressHosting === "grow-invicta"}
@@ -585,7 +585,7 @@ export default function PricingMatrix() {
                             <span className="text-xs font-bold text-[var(--text-primary)]">
                               Option A — Hosting &amp; Domain by Grow Invicta
                             </span>
-                            <span className="text-[10px] font-mono font-semibold text-amber-400 px-1.5 py-0.5 bg-amber-400/10 border border-amber-400/30 rounded-[2px]">
+                            <span className="text-[10px] font-mono font-semibold text-amber-400 px-1.5 py-0.5 bg-amber-400/10 border border-amber-400/30 rounded-lg">
                               Config Required
                             </span>
                           </div>
@@ -598,7 +598,7 @@ export default function PricingMatrix() {
                   </div>
 
                   {/* Dynamic Price Breakdown Summary */}
-                  <div className="mb-6 p-3.5 neo-card-inset rounded-[2px] border border-[var(--border)] text-xs font-mono space-y-2">
+                  <div className="mb-6 p-3.5 neo-card-inset rounded-lg border border-[var(--border)] text-xs font-mono space-y-2">
                     <span className="text-[10px] font-mono uppercase tracking-wider text-[var(--text-muted)] block">
                       PRICE BREAKDOWN:
                     </span>
@@ -659,7 +659,7 @@ export default function PricingMatrix() {
                     size="md"
                     className="w-full font-mono text-xs shadow-md"
                   >
-                    <span>GET A QUOTE ↗</span>
+                    <span>Get a quote</span>
                     <ArrowUpRight className="w-3.5 h-3.5 ml-1" />
                   </AnimatedButton>
                 </div>
@@ -702,7 +702,7 @@ export default function PricingMatrix() {
                   </p>
 
                   {/* Price Area */}
-                  <div className="mb-6 p-4 neo-card-inset rounded-[2px]">
+                  <div className="mb-6 p-4 neo-card-inset rounded-lg">
                     <div className="flex items-baseline gap-2">
                       <span className="text-3xl sm:text-4xl font-mono font-bold text-[var(--text-primary)] tracking-tight">
                         {currency === "inr" ? card.priceInr : card.priceUsd}
@@ -735,7 +735,7 @@ export default function PricingMatrix() {
                     size="md"
                     className="w-full font-mono text-xs shadow-md"
                   >
-                    <span>GET A QUOTE ↗</span>
+                    <span>Get a quote</span>
                     <ArrowUpRight className="w-3.5 h-3.5 ml-1" />
                   </AnimatedButton>
                 </div>
@@ -775,7 +775,7 @@ export default function PricingMatrix() {
                   </p>
 
                   {/* Price Area */}
-                  <div className="mb-6 p-4 neo-card-inset rounded-[2px]">
+                  <div className="mb-6 p-4 neo-card-inset rounded-lg">
                     <div className="flex items-baseline gap-2">
                       <span className="text-3xl sm:text-4xl font-mono font-bold text-[var(--text-primary)] tracking-tight">
                         {currency === "inr" ? card.priceInr : card.priceUsd}
@@ -808,7 +808,7 @@ export default function PricingMatrix() {
                     size="md"
                     className="w-full font-mono text-xs shadow-md"
                   >
-                    <span>GET A QUOTE ↗</span>
+                    <span>Get a quote</span>
                     <ArrowUpRight className="w-3.5 h-3.5 ml-1" />
                   </AnimatedButton>
                 </div>
@@ -873,11 +873,11 @@ export default function PricingMatrix() {
 
                   {/* Interactive Toggle for One Time vs Monthly */}
                   <div className="mb-6">
-                    <div className="grid grid-cols-2 p-1 neo-card-inset rounded-[2px] gap-1">
+                    <div className="grid grid-cols-2 p-1 neo-card-inset rounded-lg gap-1">
                       <button
                         type="button"
                         onClick={() => setSeoMode("onetime")}
-                        className={`py-2 text-xs font-mono font-semibold transition-all rounded-[2px] ${
+                        className={`py-2 text-xs font-mono font-semibold transition-all rounded-lg ${
                           seoMode === "onetime"
                             ? "bg-white text-black shadow-sm"
                             : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
@@ -888,7 +888,7 @@ export default function PricingMatrix() {
                       <button
                         type="button"
                         onClick={() => setSeoMode("monthly")}
-                        className={`py-2 text-xs font-mono font-semibold transition-all rounded-[2px] ${
+                        className={`py-2 text-xs font-mono font-semibold transition-all rounded-lg ${
                           seoMode === "monthly"
                             ? "bg-white text-black shadow-sm"
                             : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
@@ -900,7 +900,7 @@ export default function PricingMatrix() {
                   </div>
 
                   {/* Price Area */}
-                  <div className="mb-6 p-4 neo-card-inset rounded-[2px]">
+                  <div className="mb-6 p-4 neo-card-inset rounded-lg">
                     <span className="text-[10px] font-mono uppercase tracking-widest text-[var(--text-muted)] block mb-1">
                       {currentPlan.title}
                     </span>
@@ -936,7 +936,7 @@ export default function PricingMatrix() {
                     size="md"
                     className="w-full font-mono text-xs shadow-md"
                   >
-                    <span>GET A QUOTE ↗</span>
+                    <span>Get a quote</span>
                     <ArrowUpRight className="w-3.5 h-3.5 ml-1" />
                   </AnimatedButton>
                 </div>
@@ -976,7 +976,7 @@ export default function PricingMatrix() {
                   </p>
 
                   {/* Dynamic Price Summary Box */}
-                  <div className="mb-6 p-4 neo-card-inset rounded-[2px] border border-[var(--border)]">
+                  <div className="mb-6 p-4 neo-card-inset rounded-lg border border-[var(--border)]">
                     <div className="flex items-center justify-between gap-2 mb-1">
                       <span className="text-xs font-mono text-[var(--text-secondary)]">
                         Base Plan: {formatPrice(basePrice, currency)}/mo
@@ -1092,7 +1092,7 @@ export default function PricingMatrix() {
                     size="md"
                     className="w-full font-mono text-xs shadow-md"
                   >
-                    <span>GET A QUOTE ↗</span>
+                    <span>Get a quote</span>
                     <ArrowUpRight className="w-3.5 h-3.5 ml-1" />
                   </AnimatedButton>
                 </div>
@@ -1155,7 +1155,7 @@ export default function PricingMatrix() {
                   </p>
 
                   {/* Price Area */}
-                  <div className="mb-6 p-4 neo-card-inset rounded-[2px]">
+                  <div className="mb-6 p-4 neo-card-inset rounded-lg">
                     <div className="flex items-baseline gap-2">
                       <span className="text-3xl sm:text-4xl font-mono font-bold text-[var(--text-primary)] tracking-tight">
                         {card.priceDisplay}
@@ -1188,7 +1188,7 @@ export default function PricingMatrix() {
                     size="md"
                     className="w-full font-mono text-xs shadow-md"
                   >
-                    <span>GET A QUOTE ↗</span>
+                    <span>Get a quote</span>
                     <ArrowUpRight className="w-3.5 h-3.5 ml-1" />
                   </AnimatedButton>
                 </div>
@@ -1228,7 +1228,7 @@ export default function PricingMatrix() {
                   </p>
 
                   {/* Price Area */}
-                  <div className="mb-6 p-4 neo-card-inset rounded-[2px]">
+                  <div className="mb-6 p-4 neo-card-inset rounded-lg">
                     <div className="flex items-baseline gap-2">
                       <span className="text-3xl sm:text-4xl font-mono font-bold text-[var(--text-primary)] tracking-tight">
                         {card.priceDisplay}
@@ -1261,7 +1261,7 @@ export default function PricingMatrix() {
                     size="md"
                     className="w-full font-mono text-xs shadow-md"
                   >
-                    <span>GET A QUOTE ↗</span>
+                    <span>Get a quote</span>
                     <ArrowUpRight className="w-3.5 h-3.5 ml-1" />
                   </AnimatedButton>
                 </div>

@@ -186,21 +186,21 @@ export default async function HomePage() {
       <GrowthTechnicalCapabilities />
 
       {/* 05: WHY GROW INVICTA / DIFFERENTIATORS */}
-      <section className="spatial-section py-20 sm:py-24 lg:py-28 bg-[var(--page-bg)] border-t border-[var(--border)]">
+      <section className="spatial-section py-20 lg:py-24 bg-[#07080A]/80 border-t border-[var(--border)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
-          <div>
-            <span className="text-[11px] uppercase tracking-widest text-[var(--text-muted)] block mb-2 font-mono">
-              CLIENT TRUST ROSTER
-            </span>
-            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--text-primary)]">
-              Trusted by 25+ fast-moving brands &amp; healthcare leaders.
-            </h2>
+          <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+            <div>
+              <span className="text-xs font-mono text-[var(--text-muted)] block mb-2">
+                Client trust roster
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-[var(--text-primary)]">
+                Trusted by 25+ fast-moving brands &amp; healthcare leaders
+              </h2>
+            </div>
+            <p className="text-xs text-[var(--text-muted)] font-mono">
+              100% full asset, IP &amp; code handover across every engagement.
+            </p>
           </div>
-          <p className="text-xs text-[var(--text-muted)] font-mono">
-            100% full asset, IP &amp; code handover across every engagement.
-          </p>
-        </div>
           <StackedLogos />
         </div>
       </section>
