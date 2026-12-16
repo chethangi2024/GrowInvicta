@@ -1,17 +1,12 @@
 ﻿import type { Metadata } from "next";
 import { Poppins, JetBrains_Mono } from "next/font/google";
 import "@/styles/globals.css";
-import dynamic from "next/dynamic";
 import Navbar from "@/components/navigation/Navbar";
 import Footer from "@/components/navigation/Footer";
 import ScrollSectionAnimator from "@/components/animations/ScrollSectionAnimator";
+import GlobalEarthBackground from "@/components/background/GlobalEarthBackgroundClient";
 import { getCmsSeoSettings } from '@/lib/cms/seo';
 import { getCmsThemeSettings, buildThemeCssVariables, sanitizeCustomCss } from '@/lib/cms/theme';
-
-const GlobalEarthBackground = dynamic(
-  () => import("@/components/background/GlobalEarthBackground"),
-  { ssr: false }
-);
 
 const poppins = Poppins({
   subsets: ["latin"],

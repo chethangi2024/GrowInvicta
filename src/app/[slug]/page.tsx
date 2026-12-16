@@ -5,9 +5,9 @@ import { getPublishedArticles, getArticleBySlug } from "@/lib/constants";
 import BlogArticleView from "@/components/blog/BlogArticleView";
 
 interface PageProps {
-  params: {
+  params: Promise<{
     slug: string;
-  };
+  }>;
 }
 
 export function generateStaticParams() {
@@ -16,8 +16,9 @@ export function generateStaticParams() {
   }));
 }
 
-export function generateMetadata({ params }: PageProps): Metadata {
-  const article = getArticleBySlug(params.slug);
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const { slug } = await params;
+  const article = getArticleBySlug(slug);
   if (!article) {
     return { title: "Article Not Found | Grow Invicta" };
   }
@@ -64,8 +65,9 @@ export function generateMetadata({ params }: PageProps): Metadata {
   };
 }
 
-export default function DirectSlugPage({ params }: PageProps) {
-  const article = getArticleBySlug(params.slug);
+export default async function DirectSlugPage({ params }: PageProps) {
+  const { slug } = await params;
+  const article = getArticleBySlug(slug);
 
   if (!article) {
     notFound();
