@@ -7,9 +7,9 @@ import BlogArticleView from '@/components/blog/BlogArticleView';
 export const revalidate = 60;
 
 interface PageProps {
-  params: {
+  params: Promise<{
     slug: string;
-  };
+  }>;
 }
 
 export async function generateStaticParams() {
@@ -20,7 +20,8 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
-  const article = await getCmsBlogBySlug(params.slug);
+  const { slug } = await params;
+  const article = await getCmsBlogBySlug(slug);
   if (!article) {
     return { title: 'Article Not Found | Grow Invicta' };
   }
@@ -68,7 +69,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 }
 
 export default async function BlogSlugPage({ params }: PageProps) {
-  const article = await getCmsBlogBySlug(params.slug);
+  const { slug } = await params;
+  const article = await getCmsBlogBySlug(slug);
 
   if (!article) {
     notFound();

@@ -6,9 +6,9 @@ import { SOLUTIONS } from "@/lib/constants";
 import BorderGlow from "@/components/ui/BorderGlow";
 
 interface PageProps {
-  params: {
+  params: Promise<{
     slug: string;
-  };
+  }>;
 }
 
 export function generateStaticParams() {
@@ -27,8 +27,9 @@ export function generateStaticParams() {
   }));
 }
 
-export function generateMetadata({ params }: PageProps) {
-  const solution = SOLUTIONS.find((s) => s.slug === params.slug);
+export async function generateMetadata({ params }: PageProps) {
+  const { slug } = await params;
+  const solution = SOLUTIONS.find((s) => s.slug === slug);
   if (!solution) {
     return { title: "Solution Not Found | Grow Invicta" };
   }
@@ -39,8 +40,9 @@ export function generateMetadata({ params }: PageProps) {
   };
 }
 
-export default function SolutionDetailPage({ params }: PageProps) {
-  const solution = SOLUTIONS.find((s) => s.slug === params.slug);
+export default async function SolutionDetailPage({ params }: PageProps) {
+  const { slug } = await params;
+  const solution = SOLUTIONS.find((s) => s.slug === slug);
 
   if (!solution) {
     notFound();
