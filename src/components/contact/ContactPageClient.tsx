@@ -127,7 +127,7 @@ function ContactContent({ settings }: ContactPageClientProps) {
         </div>
 
         {/* Hero Section */}
-        <section className="mb-12 sm:mb-16 gsap-reveal-header">
+        <section className="mb-12 sm:mb-16">
           <div className="max-w-3xl">
             <span className="text-[11px] font-mono uppercase tracking-widest text-[#7C3AED] font-bold block mb-3">
               START A PROJECT

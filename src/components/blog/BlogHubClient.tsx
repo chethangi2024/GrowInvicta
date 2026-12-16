@@ -1,14 +1,74 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Link from "next/link";
-import { ArrowUpRight, Check } from "lucide-react";
+import { ArrowUpRight, Check, Loader2, AlertCircle } from "lucide-react";
 import type { BlogArticle } from '@/lib/constants';
+
+const BLUEPRINT_STORAGE_KEY = "gi_blueprint_unlocked";
+const BLUEPRINT_EMAIL_KEY = "gi_blueprint_email";
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+const BLUEPRINT_INSIGHTS = [
+  {
+    phase: "01 / REPOSITORY",
+    title: "Git Repository Transfers",
+    items: [
+      "Transfer GitHub/GitLab repository ownership directly to your organization account.",
+      "Audit commit history, branch protection rules, and remove agency-only deploy keys.",
+      "Document all environment variables in .env.example with zero hardcoded secrets.",
+    ],
+  },
+  {
+    phase: "02 / INFRASTRUCTURE",
+    title: "$0 Markup Hosting Configuration",
+    items: [
+      "Connect your own Vercel or Cloudflare billing account with zero agency markup.",
+      "Verify registrar DNS records (A, CNAME, TXT/SPF/DKIM) and automated SSL certificates.",
+      "Confirm production build pipelines and rollback access under your own credentials.",
+    ],
+  },
+  {
+    phase: "03 / BRAND ASSETS",
+    title: "Canva & Design Master Links",
+    items: [
+      "Deliver editable Canva master template links with full team edit permissions.",
+      "Package vector logos (SVG, PDF, PNG), typography licenses, and color tokens.",
+      "Archive social media, brochure, and ad creative source files in a shared drive.",
+    ],
+  },
+  {
+    phase: "04 / GROWTH",
+    title: "60-Day SEO & GEO Execution",
+    items: [
+      "Transfer Admin ownership of Google Search Console, GA4, and Google Business Profile.",
+      "Submit XML sitemaps, validate structured JSON-LD schema, and monitor Core Web Vitals.",
+      "Publish conversational Q&A clusters structured for AI search and citation visibility.",
+    ],
+  },
+];
 
 export function BlogHubClient({ initialArticles }: { initialArticles: BlogArticle[] }) {
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
   const [guideEmail, setGuideEmail] = useState("");
   const [guideSubmitted, setGuideSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [guideError, setGuideError] = useState<string | null>(null);
+
+  useEffect(() => {
+    try {
+      const unlocked = sessionStorage.getItem(BLUEPRINT_STORAGE_KEY);
+      const savedEmail = sessionStorage.getItem(BLUEPRINT_EMAIL_KEY);
+      if (unlocked === "true") {
+        setGuideSubmitted(true);
+        if (savedEmail) {
+          setGuideEmail(savedEmail);
+        }
+      }
+    } catch {
+      // Ignore storage access errors in restricted browsing modes
+    }
+  }, []);
 
     const categories = [
     { id: "all", label: "All Insights" },
@@ -31,10 +91,45 @@ export function BlogHubClient({ initialArticles }: { initialArticles: BlogArticl
           (a) => a.category.toLowerCase() === selectedCategory.toLowerCase()
         );
 
-  const handleGuideSubmit = (e: React.FormEvent) => {
+  const handleGuideSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (guideEmail) {
+    if (isSubmitting) return;
+
+    const trimmedEmail = guideEmail.trim();
+    if (!trimmedEmail || !EMAIL_REGEX.test(trimmedEmail)) {
+      setGuideError("Please enter a valid email address.");
+      return;
+    }
+
+    setGuideError(null);
+    setIsSubmitting(true);
+
+    try {
+      const response = await fetch("/api/blueprint", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: trimmedEmail }),
+      });
+
+      const data = await response.json().catch(() => null);
+      if (!response.ok || !data?.success) {
+        setGuideError(data?.error || "Unable to unlock the blueprint. Please try again.");
+        return;
+      }
+
+      const confirmedEmail = data.email || trimmedEmail;
+      setGuideEmail(confirmedEmail);
       setGuideSubmitted(true);
+      try {
+        sessionStorage.setItem(BLUEPRINT_STORAGE_KEY, "true");
+        sessionStorage.setItem(BLUEPRINT_EMAIL_KEY, confirmedEmail);
+      } catch {
+        // Ignore storage access errors
+      }
+    } catch {
+      setGuideError("Network error while submitting. Please check your connection and try again.");
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
@@ -240,39 +335,91 @@ export function BlogHubClient({ initialArticles }: { initialArticles: BlogArticl
 
         {/* Written Digital Launch Guide Download */}
         <div className="p-8 sm:p-14 border border-[var(--border)] bg-[#080808] gsap-reveal-card">
-          <div className="max-w-2xl">
+          <div className={guideSubmitted ? "max-w-5xl" : "max-w-2xl"}>
             <span className="text-[11px] font-mono uppercase tracking-widest text-[var(--text-muted)] block mb-2">
               Free Written Resource
             </span>
             <h3 className="text-2xl sm:text-3xl font-bold text-[var(--text-primary)] mb-3 tracking-tight">
               The Digital Agency Handover Blueprint
             </h3>
-            <p className="text-xs sm:text-sm text-[var(--text-secondary)] mb-6 leading-relaxed">
+            <p className="text-xs sm:text-sm text-[var(--text-secondary)] mb-6 leading-relaxed max-w-2xl">
               A comprehensive written checklist covering Git repository transfers, $0 markup hosting configuration, Canva master links, and 60-day SEO execution.
             </p>
 
             {guideSubmitted ? (
-              <div className="p-4 border border-[var(--border-hover)] bg-[var(--section-bg)] text-[var(--text-primary)] text-xs font-mono flex items-center gap-2">
-                <Check className="w-4 h-4 text-emerald-400 shrink-0" />
-                <span>Handover blueprint dispatched to {guideEmail}. Check your inbox.</span>
+              <div id="blueprint-insights" className="space-y-6">
+                <div className="p-4 border border-emerald-500/40 bg-emerald-500/10 text-[var(--text-primary)] text-xs font-mono flex items-center gap-2">
+                  <Check className="w-4 h-4 text-emerald-400 shrink-0" />
+                  <span>
+                    Handover blueprint unlocked{guideEmail ? ` for ${guideEmail}` : ""}. Full checklist below.
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  {BLUEPRINT_INSIGHTS.map((section) => (
+                    <div
+                      key={section.phase}
+                      className="p-5 border border-[var(--border)] bg-[#111318] rounded-lg"
+                    >
+                      <span className="text-[10px] font-mono uppercase tracking-widest text-[#7C3AED] block mb-1">
+                        {section.phase}
+                      </span>
+                      <h4 className="text-base font-bold text-[var(--text-primary)] mb-3">
+                        {section.title}
+                      </h4>
+                      <ul className="space-y-2 text-xs text-[var(--text-secondary)] leading-relaxed">
+                        {section.items.map((item) => (
+                          <li key={item} className="flex items-start gap-2">
+                            <Check className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" />
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
               </div>
             ) : (
-              <form onSubmit={handleGuideSubmit} className="flex flex-col sm:flex-row gap-3">
-                <input
-                  type="email"
-                  required
-                  value={guideEmail}
-                  onChange={(e) => setGuideEmail(e.target.value)}
-                  placeholder="Enter your business email"
-                  className="px-4 py-3 bg-[var(--section-bg)] border border-[var(--border)] text-[var(--text-primary)] text-xs placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[#7C3AED] focus:shadow-[0_0_12px_rgba(124,58,237,0.2)] flex-grow transition-all"
-                />
-                <button
-                  type="submit"
-                  className="btn-primary shrink-0"
-                >
-                  Download Free Blueprint
-                </button>
-              </form>
+              <div>
+                <form onSubmit={handleGuideSubmit} noValidate className="flex flex-col sm:flex-row gap-3">
+                  <input
+                    type="email"
+                    required
+                    value={guideEmail}
+                    onChange={(e) => {
+                      setGuideEmail(e.target.value);
+                      if (guideError) setGuideError(null);
+                    }}
+                    disabled={isSubmitting}
+                    aria-invalid={Boolean(guideError)}
+                    placeholder="Enter your business email"
+                    className="px-4 py-3 bg-[var(--section-bg)] border border-[var(--border)] text-[var(--text-primary)] text-xs placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[#7C3AED] focus:shadow-[0_0_12px_rgba(124,58,237,0.2)] flex-grow transition-all disabled:opacity-60"
+                  />
+                  <button
+                    type="submit"
+                    disabled={isSubmitting}
+                    className="btn-primary shrink-0 disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                  >
+                    {isSubmitting ? (
+                      <>
+                        <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                        <span>Unlocking...</span>
+                      </>
+                    ) : (
+                      "Download Free Blueprint"
+                    )}
+                  </button>
+                </form>
+                {guideError && (
+                  <div
+                    role="alert"
+                    className="mt-3 p-3 border border-red-500/40 bg-red-500/10 text-red-300 text-xs font-mono flex items-center gap-2"
+                  >
+                    <AlertCircle className="w-4 h-4 shrink-0" />
+                    <span>{guideError}</span>
+                  </div>
+                )}
+              </div>
             )}
           </div>
         </div>

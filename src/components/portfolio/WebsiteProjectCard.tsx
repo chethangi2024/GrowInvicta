@@ -4,6 +4,7 @@ import React from "react";
 import Image from "next/image";
 import { ExternalLink, Globe } from "lucide-react";
 import { ClientWebsiteProject } from "@/lib/constants";
+import { getWebsiteStatus } from "@/lib/website-status";
 import BorderGlow from "@/components/ui/BorderGlow";
 
 interface WebsiteProjectCardProps {
@@ -20,6 +21,9 @@ export default function WebsiteProjectCard({
     .replace(/^https?:\/\//, "")
     .replace(/^www\./, "")
     .replace(/\/$/, "");
+
+  const websiteStatus = getWebsiteStatus(project.url, project.statusOverride);
+  const isStaging = websiteStatus === "staging";
 
   return (
     <div className="group block text-left h-full">
@@ -41,10 +45,17 @@ export default function WebsiteProjectCard({
               <Globe className="w-2.5 h-2.5 text-[#7C3AED] shrink-0" />
               <span className="truncate">{displayDomain}</span>
             </div>
-            <div className="flex items-center gap-1.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#4CC38A]" />
-              <span className="text-[10px] font-mono text-[#4CC38A]">Live</span>
-            </div>
+            {isStaging ? (
+              <div className="flex items-center gap-1.5 px-1.5 py-0.5 rounded bg-red-500/15">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#EF4444]" />
+                <span className="text-[10px] font-mono text-[#F87171]">Staging</span>
+              </div>
+            ) : (
+              <div className="flex items-center gap-1.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#4CC38A]" />
+                <span className="text-[10px] font-mono text-[#4CC38A]">Live</span>
+              </div>
+            )}
           </div>
 
           {/* Screenshot Image Container */}

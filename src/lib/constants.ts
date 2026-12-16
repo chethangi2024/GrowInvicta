@@ -1,3 +1,5 @@
+import type { WebsiteStatusOverride } from "@/lib/website-status";
+
 export interface Solution {
   id: string;
   slug: string;
@@ -537,12 +539,13 @@ export interface ClientWebsiteProject {
   url: string;
   category: string;
   image: string;
+  statusOverride?: WebsiteStatusOverride;
 }
 
 export const CLIENT_WEBSITES: ClientWebsiteProject[] = [
   {
     title: "Aanchal Malhotra",
-    url: "https://aanchalmalhotra.vercel.app/",
+    url: "https://aanchalmalhotra.com/",
     category: "Oral Historian & Author Platform",
     image: "/client-websites/aanchalmalhotra.vercel.app.webp",
   },

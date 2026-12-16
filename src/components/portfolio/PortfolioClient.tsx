@@ -17,8 +17,8 @@ import {
 } from "lucide-react";
 import {
   CLIENT_WEBSITES,
-  
 } from "@/lib/constants";
+import { sortWebsitesByStatus } from "@/lib/website-status";
 import BorderGlow from "@/components/ui/BorderGlow";
 import StackedLogos, { ALL_CLIENT_LOGOS } from "@/components/ui/stacked-logos";
 import WebsiteProjectCard from "@/components/portfolio/WebsiteProjectCard";
@@ -50,6 +50,8 @@ function PortfolioContent({ testimonials }: { testimonials?: any[] }) {
     (acc, arr) => acc + arr.length,
     0
   );
+
+  const sortedWebsites = sortWebsitesByStatus(CLIENT_WEBSITES);
 
   const tabs = [
     {
@@ -166,7 +168,7 @@ function PortfolioContent({ testimonials }: { testimonials?: any[] }) {
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-                {CLIENT_WEBSITES.slice(0, 6).map((project, idx) => (
+                {sortedWebsites.slice(0, 6).map((project, idx) => (
                   <WebsiteProjectCard
                     key={project.url}
                     project={project}
@@ -284,7 +286,7 @@ function PortfolioContent({ testimonials }: { testimonials?: any[] }) {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-              {CLIENT_WEBSITES.map((project, idx) => (
+              {sortedWebsites.map((project, idx) => (
                 <WebsiteProjectCard
                   key={project.url}
                   project={project}
@@ -343,13 +345,19 @@ function PortfolioContent({ testimonials }: { testimonials?: any[] }) {
                     className="p-4 bg-[var(--card-bg)] border border-[var(--border)] rounded-lg flex flex-col items-center justify-between text-center hover:border-[#7C3AED]/50 hover:bg-[var(--card-bg-hover)] transition-all duration-200 group"
                   >
                     <div className="relative w-full h-16 bg-white/[0.04] dark:bg-white/[0.06] border border-white/[0.08] rounded-md p-2 flex items-center justify-center mb-3 group-hover:bg-white/[0.09] transition-colors">
-                      <Image
-                        src={brand.src}
-                        alt={brand.name}
-                        width={130}
-                        height={46}
-                        className="max-h-full w-auto max-w-full object-contain filter brightness-100 contrast-110"
-                      />
+                      {brand.src ? (
+                        <Image
+                          src={brand.src}
+                          alt={brand.name}
+                          width={130}
+                          height={46}
+                          className="max-h-full w-auto max-w-full object-contain filter brightness-100 contrast-110"
+                        />
+                      ) : (
+                        <span className="text-xs font-semibold tracking-tight text-[var(--text-primary)] text-center leading-tight px-1 line-clamp-2">
+                          {brand.name}
+                        </span>
+                      )}
                     </div>
                     <div className="w-full">
                       <span className="text-xs font-bold text-[var(--text-primary)] line-clamp-1 block">

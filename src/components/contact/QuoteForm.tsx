@@ -457,7 +457,7 @@ export default function QuoteForm({ initialService, initialPlan, initialAnimatio
                 id="service"
                 value={formData.service}
                 onChange={(e) => setFormData({ ...formData, service: e.target.value })}
-                className="w-full px-3.5 py-2.5 bg-[var(--section-bg)] border border-[var(--border)] text-[var(--text-primary)] text-xs focus:outline-none focus:border-[#7C3AED] transition-all cursor-pointer font-medium"
+                className="rounded-lg w-full px-3.5 py-2.5 bg-[var(--section-bg)] border border-[var(--border)] text-[var(--text-primary)] text-xs focus:outline-none focus:border-[#7C3AED] transition-colors cursor-pointer font-medium"
               >
                 {SERVICE_OPTIONS.map((opt) => (
                   <option key={opt.id} value={opt.id} className="bg-[#111318] text-white">
@@ -795,7 +795,7 @@ export default function QuoteForm({ initialService, initialPlan, initialAnimatio
                   id="timeline"
                   value={formData.timeline}
                   onChange={(e) => setFormData({ ...formData, timeline: e.target.value })}
-                  className="w-full px-3.5 py-2.5 bg-[var(--section-bg)] border border-[var(--border)] text-[var(--text-primary)] text-xs focus:outline-none focus:border-[#7C3AED] transition-all cursor-pointer"
+                  className="rounded-lg w-full px-3.5 py-2.5 bg-[var(--section-bg)] border border-[var(--border)] text-[var(--text-primary)] text-xs focus:outline-none focus:border-[#7C3AED] transition-colors cursor-pointer"
                 >
                   {TIMELINE_OPTIONS.map((t) => (
                     <option key={t} value={t} className="bg-[#111318] text-white">
@@ -813,7 +813,7 @@ export default function QuoteForm({ initialService, initialPlan, initialAnimatio
                   id="budget"
                   value={formData.budget}
                   onChange={(e) => setFormData({ ...formData, budget: e.target.value })}
-                  className="w-full px-3.5 py-2.5 bg-[var(--section-bg)] border border-[var(--border)] text-[var(--text-primary)] text-xs focus:outline-none focus:border-[#7C3AED] transition-all cursor-pointer"
+                  className="rounded-lg w-full px-3.5 py-2.5 bg-[var(--section-bg)] border border-[var(--border)] text-[var(--text-primary)] text-xs focus:outline-none focus:border-[#7C3AED] transition-colors cursor-pointer"
                 >
                   {BUDGET_OPTIONS_INR.map((b) => (
                     <option key={b} value={b} className="bg-[#111318] text-white">

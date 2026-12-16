@@ -1,6 +1,6 @@
 import 'server-only'
 import { getSupabaseServerClient, GROWINVICTA_WEBSITE_ID } from '../supabase/server'
-import type { BlogArticle } from '../constants'
+import { getPublishedArticles, getArticleBySlug, type BlogArticle } from '../constants'
 
 export interface CmsBlogRow {
   id: string
@@ -63,8 +63,8 @@ export function mapCmsBlogToArticle(row: CmsBlogRow): BlogArticle {
 export async function getCmsPublishedBlogs(): Promise<BlogArticle[]> {
   const supabase = getSupabaseServerClient()
   if (!supabase) {
-    console.warn('[CMS] Supabase server credentials not configured. Returning empty blog list.')
-    return []
+    console.warn('[CMS] Supabase server credentials not configured. Falling back to published articles in constants.')
+    return getPublishedArticles()
   }
 
   const { data, error } = await supabase
@@ -76,11 +76,11 @@ export async function getCmsPublishedBlogs(): Promise<BlogArticle[]> {
 
   if (error) {
     console.error('[CMS] Failed to fetch published blogs:', error.message)
-    return []
+    return getPublishedArticles()
   }
 
   if (!data || data.length === 0) {
-    return []
+    return getPublishedArticles()
   }
 
   return (data as CmsBlogRow[]).map(mapCmsBlogToArticle)
@@ -89,8 +89,8 @@ export async function getCmsPublishedBlogs(): Promise<BlogArticle[]> {
 export async function getCmsBlogBySlug(slug: string): Promise<BlogArticle | null> {
   const supabase = getSupabaseServerClient()
   if (!supabase) {
-    console.warn('[CMS] Supabase server credentials not configured. Cannot resolve slug:', slug)
-    return null
+    console.warn('[CMS] Supabase server credentials not configured. Falling back to constants for slug:', slug)
+    return getArticleBySlug(slug) ?? null
   }
 
   const { data, error } = await supabase
@@ -103,9 +103,9 @@ export async function getCmsBlogBySlug(slug: string): Promise<BlogArticle | null
 
   if (error) {
     console.error('[CMS] Error fetching blog by slug:', error.message)
-    return null
+    return getArticleBySlug(slug) ?? null
   }
 
-  if (!data) return null
+  if (!data) return getArticleBySlug(slug) ?? null
   return mapCmsBlogToArticle(data as CmsBlogRow)
 }

@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 
 export interface ClientLogo {
   name: string;
-  src: string;
+  src?: string;
   category?: string;
 }
 
@@ -19,14 +19,14 @@ export interface StackedLogosProps {
   glowColor?: string;
 }
 
-// 26 real client logos distributed into 6 balanced stacked columns
+// Real client logos distributed into 6 balanced stacked columns
 export const DEFAULT_CLIENT_LOGOS: ClientLogo[][] = [
   [
     { name: "Svastha Hospital", src: "/client-logos/Svastha Hospital.webp", category: "Hospital" },
     { name: "Bricknbeams", src: "/client-logos/Bricknbeams.webp", category: "Real Estate" },
     { name: "Class101", src: "/client-logos/Class101.webp", category: "Education" },
     { name: "Law Corp", src: "/client-logos/Law Corp.webp", category: "Legal Practice" },
-    { name: "Studio K Photography", src: "/client-logos/Studio K Photography.webp", category: "Media & Studio" },
+    { name: "Aanchal Malhotra", category: "Oral Historian & Author" },
   ],
   [
     { name: "Nethra Drishti Eye Hospital", src: "/client-logos/Nethra Drishti Eye Hospital.webp", category: "Ophthalmology" },
@@ -40,6 +40,7 @@ export const DEFAULT_CLIENT_LOGOS: ClientLogo[][] = [
     { name: "Code Wizard", src: "/client-logos/Code Wizard.webp", category: "AI & Tech" },
     { name: "Fusion Studio", src: "/client-logos/Fusion Studio.webp", category: "Creative Agency" },
     { name: "Ninchana Public School", src: "/client-logos/Ninchana Public School.webp", category: "Institutional" },
+    { name: "Jagadev Associates LLP", category: "Tax & Legal" },
   ],
   [
     // Temporarily removed from active client list per request:
@@ -177,14 +178,20 @@ export function StackedLogos({
                   {/* Clean Logo Display Container with Light Background Contrast Card */}
                   <div className="relative w-full h-16 max-w-[150px] bg-white/[0.04] dark:bg-white/[0.06] border border-white/[0.08] dark:border-white/[0.1] rounded-lg p-2.5 flex items-center justify-center transition-all duration-300 group-hover:bg-white/[0.09] shadow-sm">
                     <div className="relative w-full h-full flex items-center justify-center">
-                      <Image
-                        src={currentLogo.src}
-                        alt={currentLogo.name}
-                        width={140}
-                        height={50}
-                        className="max-h-full w-auto max-w-full object-contain filter brightness-100 contrast-110 drop-shadow-sm transition-all duration-300"
-                        loading="eager"
-                      />
+                      {currentLogo.src ? (
+                        <Image
+                          src={currentLogo.src}
+                          alt={currentLogo.name}
+                          width={140}
+                          height={50}
+                          className="max-h-full w-auto max-w-full object-contain filter brightness-100 contrast-110 drop-shadow-sm transition-all duration-300"
+                          loading="eager"
+                        />
+                      ) : (
+                        <span className="text-xs font-semibold tracking-tight text-[var(--text-primary)] text-center leading-tight px-1 line-clamp-2">
+                          {currentLogo.name}
+                        </span>
+                      )}
                     </div>
                   </div>
 

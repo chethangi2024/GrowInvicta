@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import dynamic from "next/dynamic";
 import { CLIENT_WEBSITES } from "@/lib/constants";
+import { sortWebsitesByStatus } from "@/lib/website-status";
 
 const DepthCarousel = dynamic(() => import("@/components/ui/DepthCarousel"), {
   ssr: false,
@@ -43,7 +44,7 @@ export default function PortfolioShowcase() {
         {/* Real Production Projects DepthCarousel 3D Presentation */}
         <div className="w-full my-4">
           <DepthCarousel
-            items={CLIENT_WEBSITES}
+            items={sortWebsitesByStatus(CLIENT_WEBSITES)}
             depth={220}
             spread={90}
             tilt={22}
